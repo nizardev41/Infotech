@@ -12,6 +12,10 @@ for (const [name, hash] of [
   test(`screenshot ${name}`, async ({ page }) => {
     await page.goto("http://localhost:3000/" + hash);
     await page.waitForTimeout(name === "home" ? 1500 : 300);
+    if (name === "platform") {
+      await page.locator(".service-card").first().hover();
+      await page.waitForTimeout(400);
+    }
     await page.screenshot({
       path: `test-results/screens/${name}.png`,
       fullPage: name !== "home"
