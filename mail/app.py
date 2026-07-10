@@ -9,7 +9,7 @@ import re
 import smtplib
 import time
 from email.message import EmailMessage
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 def _load_env_file():
     """Docker injects env vars itself; this covers bare `python app.py` runs."""
@@ -67,7 +67,22 @@ def send(to, subject, body, reply_to=None):
             s.send_message(m)
 
 
-class Handler(BaseHTTPRequestHandler):
+# Local convenience: when run from the repo, also serve the site itself so
+# http://localhost:8025 is the full stack. In Docker the image has no
+# index.html so GETs 404 and nginx remains the only static server.
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+SERVE_STATIC = os.path.isfile(os.path.join(ROOT, "index.html"))
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=ROOT, **kwargs)
+
+    def do_GET(self):
+        if not SERVE_STATIC:
+            return self._json(404, {"error": "not found"})
+        super().do_GET()
+
     def _json(self, code, obj):
         raw = json.dumps(obj).encode()
         self.send_response(code)
