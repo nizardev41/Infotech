@@ -159,6 +159,7 @@
   .btn-submit { width: 100%; background: #22d3ee; color: #06080d; border: none; border-radius: 10px; padding: 15px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(34,211,238,0.3); }
   .form-status { margin: 14px 0 0; font-size: 14.5px; color: #34d399; display: none; }
   .form-status.show { display: block; }
+  .form-status.error { color: #f87171; }
 
   /* ===== Footer ===== */
   footer { border-top: 1px solid #141b27; background: #080b12; }
@@ -525,13 +526,32 @@
     if (page === 'home') startHero(); else stopHero();
   }
 
-  /* ===== Contact form (prototype behavior: client-side only) ===== */
+  /* ===== Contact form — posts to the mail service, which emails us and the visitor ===== */
   var form = document.getElementById('contact-form');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    form.reset();
-    document.getElementById('form-status').classList.add('show');
+    var btn = form.querySelector('button[type="submit"]');
+    var status = document.getElementById('form-status');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    status.className = 'form-status';
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      status.textContent = '✓ Thanks — your request was sent. A confirmation email is on its way to you.';
+      status.className = 'form-status show';
+    }).catch(function () {
+      status.textContent = '✗ Could not send right now — please email ' + 'info@hofbegroups.com' + ' directly.';
+      status.className = 'form-status show error';
+    }).finally(function () {
+      btn.disabled = false; btn.textContent = 'Send message';
+    });
   });
 
   /* ===== Three.js hero ===== */

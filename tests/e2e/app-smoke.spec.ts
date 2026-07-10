@@ -45,21 +45,43 @@ test("hash navigation switches pages and active nav state", async ({ page }) => 
   await expect(page.getByRole("heading", { name: /Engagements that scale/ })).toBeVisible();
 });
 
-test("contact form validates required fields and confirms submission", async ({ page }) => {
+test("contact form validates, posts to mail API and confirms", async ({ page }) => {
+  let sent: any = null;
+  await page.route("**/api/contact", async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+  });
   await page.goto(BASE + "/#/contact");
   const form = page.locator("#contact-form");
 
-  // empty submit → blocked by validation, no success message
+  // empty submit → blocked by validation, nothing posted
   await form.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator("#form-status")).not.toBeVisible();
+  expect(sent).toBeNull();
 
   await form.getByLabel(/Full name/).fill("Jane Doe");
   await form.getByLabel(/Email/).fill("jane@company.com");
   await form.getByLabel(/What do you want to build/).fill("An inventory system.");
   await form.getByRole("button", { name: "Send message" }).click();
-  await expect(page.locator("#form-status")).toBeVisible();
-  // form cleared after submit
+  await expect(page.locator("#form-status")).toHaveText(/confirmation email/);
+  expect(sent).toMatchObject({ name: "Jane Doe", email: "jane@company.com", message: "An inventory system." });
+  // form cleared after successful send
   await expect(form.getByLabel(/Full name/)).toHaveValue("");
+});
+
+test("contact form reports failure when mail API is down", async ({ page }) => {
+  await page.route("**/api/contact", (route) =>
+    route.fulfill({ status: 502, contentType: "application/json", body: '{"error":"mail delivery failed"}' })
+  );
+  await page.goto(BASE + "/#/contact");
+  const form = page.locator("#contact-form");
+  await form.getByLabel(/Full name/).fill("Jane Doe");
+  await form.getByLabel(/Email/).fill("jane@company.com");
+  await form.getByLabel(/What do you want to build/).fill("An inventory system.");
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(page.locator("#form-status")).toHaveText(/Could not send/);
+  // input preserved so the user can retry
+  await expect(form.getByLabel(/Full name/)).toHaveValue("Jane Doe");
 });
 
 test("request demo CTA routes to contact", async ({ page }) => {

@@ -6,3 +6,18 @@ services:
     ports:
       - "5010:5010"
     restart: unless-stopped
+    depends_on:
+      - mail
+
+  mail:
+    build: ./mail
+    image: infotech-mail
+    container_name: infotech-mail
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-info@hofbegroups.com}
+      FROM_EMAIL: ${FROM_EMAIL:-}
+    restart: unless-stopped
