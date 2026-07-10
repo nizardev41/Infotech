@@ -4,5 +4,5 @@ services:
     image: infotech-site
     container_name: infotech-site
     ports:
-      - "5010:80"
+      - "5010:5010"
     restart: unless-stopped
