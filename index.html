@@ -76,8 +76,11 @@
   .tilt .svc-icon, .tilt .num-chip { transform: translateZ(34px); }
   .tilt h3 { transform: translateZ(22px); }
   .tilt p { transform: translateZ(12px); }
-  .svc-icon { width: 52px; height: 52px; border-radius: 13px; background: linear-gradient(145deg, rgba(34,211,238,0.16), rgba(34,211,238,0.03)); border: 1px solid #1f3d47; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 10px 26px rgba(34,211,238,0.16), inset 0 1px 0 rgba(255,255,255,0.07); }
-  .svc-icon svg { width: 26px; height: 26px; fill: none; stroke: url(#svcgrad); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-icon { width: 68px; height: 68px; border-radius: 15px; background: linear-gradient(145deg, rgba(34,211,238,0.14), rgba(34,211,238,0.03)); border: 1px solid #1f3d47; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 10px 26px rgba(34,211,238,0.16), inset 0 1px 0 rgba(255,255,255,0.07); }
+  .svc-icon svg { width: 30px; height: 30px; fill: none; stroke: url(#svcgrad); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-icon canvas { width: 62px; height: 62px; display: none; }
+  .svc-icon.is-3d svg { display: none; }
+  .svc-icon.is-3d canvas { display: block; }
   .card .num-chip { width: 44px; height: 44px; border-radius: 11px; background: rgba(34,211,238,0.1); border: 1px solid #1f3d47; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; color: #22d3ee; font-size: 15px; font-weight: 500; }
   .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #f3f6fb; margin: 0 0 10px; }
   .card p { font-size: 15px; line-height: 1.6; color: #8b95a7; margin: 0; }
@@ -347,15 +350,15 @@
       <p>From strategy to implementation, deployment, and 24/7 operations — Infotech is your complete technology partner, with autonomous agents doing the heavy lifting on a single unified platform.</p>
     </div>
     <div class="grid3" style="margin-bottom:90px;">
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2.2 4.8L9 15.5l2.2-4.8z"/></svg></div><h3>IT Consulting &amp; Strategy</h3><p>Strategic planning that aligns technology with your business goals and maps a roadmap for digital transformation.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></div><h3>Software Development</h3><p>Custom applications — web, mobile and backend — built to be scalable, secure and production-ready by our agentic system.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.6 11 3.6 3.6 0 0 1 17.5 18z"/></svg></div><h3>Cloud Solutions</h3><p>Migration, implementation and management of cloud infrastructure, optimized for cost, scale and security.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6z"/><path d="M9 11.5l2 2 4-4.5"/></svg></div><h3>Cybersecurity &amp; Protection</h3><p>Risk assessment, penetration testing and advanced security frameworks to protect your digital assets.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 11l10-4M7 13l10 4"/></svg></div><h3>Network Management</h3><p>Design, deployment and management of robust network infrastructure with optimal performance and reliability.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M20 19a4 4 0 0 1-4 2h-2"/></svg></div><h3>IT Support &amp; Maintenance</h3><p>24/7 technical support and proactive maintenance to keep your systems running with minimal downtime.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><h3>Database Solutions</h3><p>Database design, optimization and management — from architecture planning to backup and recovery.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.6l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.6l1.2-1.2"/></svg></div><h3>System Integration</h3><p>Seamless integration of disparate systems and applications for smooth data flow across your enterprise.</p></div>
-      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2 1-3 0-4-1.5-.5-3 1z"/><path d="M12 15l-3-3c1-4 4-8.5 11-9.5-1 7-5.5 10-9.5 11z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></div><h3>Digital Transformation</h3><p>End-to-end modernization of your business processes to unlock new opportunities in the digital economy.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2.2 4.8L9 15.5l2.2-4.8z"/></svg><canvas data-shape="octa"></canvas></div><h3>IT Consulting &amp; Strategy</h3><p>Strategic planning that aligns technology with your business goals and maps a roadmap for digital transformation.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><canvas data-shape="box"></canvas></div><h3>Software Development</h3><p>Custom applications — web, mobile and backend — built to be scalable, secure and production-ready by our agentic system.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.6 11 3.6 3.6 0 0 1 17.5 18z"/></svg><canvas data-shape="icosa"></canvas></div><h3>Cloud Solutions</h3><p>Migration, implementation and management of cloud infrastructure, optimized for cost, scale and security.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6z"/><path d="M9 11.5l2 2 4-4.5"/></svg><canvas data-shape="dodeca"></canvas></div><h3>Cybersecurity &amp; Protection</h3><p>Risk assessment, penetration testing and advanced security frameworks to protect your digital assets.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 11l10-4M7 13l10 4"/></svg><canvas data-shape="torus"></canvas></div><h3>Network Management</h3><p>Design, deployment and management of robust network infrastructure with optimal performance and reliability.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M20 19a4 4 0 0 1-4 2h-2"/></svg><canvas data-shape="knot"></canvas></div><h3>IT Support &amp; Maintenance</h3><p>24/7 technical support and proactive maintenance to keep your systems running with minimal downtime.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><canvas data-shape="cylinder"></canvas></div><h3>Database Solutions</h3><p>Database design, optimization and management — from architecture planning to backup and recovery.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.6l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.6l1.2-1.2"/></svg><canvas data-shape="tetra"></canvas></div><h3>System Integration</h3><p>Seamless integration of disparate systems and applications for smooth data flow across your enterprise.</p></div>
+      <div class="service-card tilt"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2 1-3 0-4-1.5-.5-3 1z"/><path d="M12 15l-3-3c1-4 4-8.5 11-9.5-1 7-5.5 10-9.5 11z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg><canvas data-shape="cone"></canvas></div><h3>Digital Transformation</h3><p>End-to-end modernization of your business processes to unlock new opportunities in the digital economy.</p></div>
     </div>
     <div class="layers-box">
       <h2>How the system fits together</h2>
@@ -614,6 +617,77 @@
     o.renderer.render(o.scene, o.camera);
     rafId = requestAnimationFrame(animate);
   }
+
+  /* ===== Real 3D service icons — one shared WebGL renderer for all cards ===== */
+  var icons3d = null;
+
+  function initIcons3d() {
+    if (icons3d || !window.THREE) return;
+    var THREE = window.THREE;
+    var canvases = document.querySelectorAll('.svc-icon canvas[data-shape]');
+    if (!canvases.length) return;
+
+    var GEOS = {
+      octa:     function () { return new THREE.OctahedronGeometry(1.15); },
+      box:      function () { return new THREE.BoxGeometry(1.45, 1.45, 1.45); },
+      icosa:    function () { return new THREE.IcosahedronGeometry(1.15, 0); },
+      dodeca:   function () { return new THREE.DodecahedronGeometry(1.15); },
+      torus:    function () { return new THREE.TorusGeometry(0.9, 0.34, 8, 20); },
+      knot:     function () { return new THREE.TorusKnotGeometry(0.75, 0.25, 48, 8); },
+      cylinder: function () { return new THREE.CylinderGeometry(0.9, 0.9, 1.5, 12); },
+      tetra:    function () { return new THREE.TetrahedronGeometry(1.35); },
+      cone:     function () { return new THREE.ConeGeometry(0.95, 1.6, 6); }
+    };
+
+    // ponytail: 9 WebGL contexts would hit browser limits — render every shape
+    // through one offscreen renderer and blit into cheap 2D canvases.
+    var SIZE = 124;
+    var off = document.createElement('canvas');
+    var renderer = new THREE.WebGLRenderer({ canvas: off, alpha: true, antialias: true });
+    renderer.setSize(SIZE, SIZE);
+    var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 10);
+    camera.position.z = 3.6;
+
+    var items = [];
+    canvases.forEach(function (cv, i) {
+      var make = GEOS[cv.getAttribute('data-shape')];
+      if (!make) return;
+      var geo = make();
+      var scene = new THREE.Scene();
+      var group = new THREE.Group();
+      group.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 })
+      ));
+      group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x0e3b47, transparent: true, opacity: 0.4 })));
+      group.rotation.set(0.4, i * 0.7, 0);
+      scene.add(group);
+      cv.width = SIZE; cv.height = SIZE;
+      cv.parentElement.classList.add('is-3d');
+      items.push({ scene: scene, group: group, ctx: cv.getContext('2d'), speed: 0.008 + (i % 3) * 0.003 });
+    });
+
+    icons3d = items;
+    (function loop() {
+      if (currentPage() === 'platform') {
+        items.forEach(function (it) {
+          it.group.rotation.y += it.speed;
+          it.group.rotation.x += it.speed * 0.45;
+          renderer.render(it.scene, camera);
+          it.ctx.clearRect(0, 0, SIZE, SIZE);
+          it.ctx.drawImage(off, 0, 0);
+        });
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  function waitIcons3d(t) {
+    if (window.THREE) { initIcons3d(); return; }
+    if (t > 80) return;
+    setTimeout(function () { waitIcons3d(t + 1); }, 100);
+  }
+  waitIcons3d(0);
 
   /* ===== 3D tilt cards ===== */
   if (window.matchMedia('(hover: hover)').matches &&
