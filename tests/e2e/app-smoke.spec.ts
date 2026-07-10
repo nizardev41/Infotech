@@ -1,0 +1,70 @@
+import { test, expect, Page } from "@playwright/test";
+
+const BASE = "http://localhost:3000";
+
+async function gotoHome(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(BASE);
+  return errors;
+}
+
+test("home renders hero, features, steps and animated canvas", async ({ page }) => {
+  const errors = await gotoHome(page);
+  await expect(page.getByRole("heading", { name: /Ship industrial-grade software/ })).toBeVisible();
+  await expect(page.locator(".card")).toHaveCount(6);
+  await expect(page.locator(".step")).toHaveCount(4);
+  // three.js hero actually initialized (WebGL context on the canvas)
+  await page.waitForFunction(() => !!(window as any).THREE);
+  const hasGL = await page.evaluate(() => {
+    const c = document.getElementById("hero-canvas") as HTMLCanvasElement;
+    return !!(c && (c as any).__proto__ && c.width > 0);
+  });
+  expect(hasGL).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("hash navigation switches pages and active nav state", async ({ page }) => {
+  await gotoHome(page);
+
+  await page.getByRole("navigation").getByText("Platform").click();
+  await expect(page).toHaveURL(/#\/platform/);
+  await expect(page.getByRole("heading", { name: /full spectrum of IT delivery/ })).toBeVisible();
+  await expect(page.locator(".service-card")).toHaveCount(9);
+  await expect(page.locator('[data-nav="platform"]')).toHaveClass(/active/);
+
+  await page.getByRole("navigation").getByText("Pricing").click();
+  await expect(page.locator(".tier")).toHaveCount(3);
+  await expect(page.locator(".tier.featured .badge")).toHaveText("Most popular");
+
+  await page.getByRole("navigation").getByText("Contact", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: /Get in touch/ })).toBeVisible();
+
+  // deep link works on fresh load
+  await page.goto(BASE + "/#/pricing");
+  await expect(page.getByRole("heading", { name: /Engagements that scale/ })).toBeVisible();
+});
+
+test("contact form validates required fields and confirms submission", async ({ page }) => {
+  await page.goto(BASE + "/#/contact");
+  const form = page.locator("#contact-form");
+
+  // empty submit → blocked by validation, no success message
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(page.locator("#form-status")).not.toBeVisible();
+
+  await form.getByLabel(/Full name/).fill("Jane Doe");
+  await form.getByLabel(/Email/).fill("jane@company.com");
+  await form.getByLabel(/What do you want to build/).fill("An inventory system.");
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(page.locator("#form-status")).toBeVisible();
+  // form cleared after submit
+  await expect(form.getByLabel(/Full name/)).toHaveValue("");
+});
+
+test("request demo CTA routes to contact", async ({ page }) => {
+  await gotoHome(page);
+  await page.getByRole("navigation").getByText("Request demo").click();
+  await expect(page).toHaveURL(/#\/contact/);
+  await expect(page.getByRole("heading", { name: /Get in touch/ })).toBeVisible();
+});

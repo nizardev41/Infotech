@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Infotech — a division of HOFBE Groups. Industrial-grade software, built and deployed by an autonomous agentic system.">
+<title>Infotech — A Division of HOFBE Groups</title>
+<link rel="icon" type="image/png" href="assets/infotech-mark-trim.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #06080d; color: #f3f6fb; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .grotesk { font-family: 'Space Grotesk', sans-serif; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px; }
+
+  [data-page] { display: none; }
+  [data-page].active { display: block; }
+
+  /* ===== Nav ===== */
+  header { position: sticky; top: 0; z-index: 50; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: rgba(6,8,13,0.72); border-bottom: 1px solid #141b27; }
+  .nav-inner { padding-top: 15px; padding-bottom: 15px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 13px; cursor: pointer; }
+  .brand img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; border: 1px solid #1c2a30; padding: 3px; }
+  .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #f3f6fb; letter-spacing: -0.01em; }
+  .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5f6b7d; letter-spacing: 0.04em; }
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a.nav-link { cursor: pointer; font-size: 14px; font-weight: 600; color: #8b95a7; padding-bottom: 5px; border-bottom: 2px solid transparent; }
+  nav a.nav-link.active { color: #f3f6fb; border-bottom-color: #22d3ee; }
+  .btn-cta { cursor: pointer; color: #06080d !important; background: #22d3ee; padding: 10px 20px; border-radius: 9px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 22px rgba(34,211,238,0.28); }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; min-height: 720px; background: radial-gradient(120% 90% at 78% 20%, #10202b 0%, #0a0e16 46%, #06080d 100%); overflow: hidden; }
+  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero-inner { position: relative; z-index: 2; padding-top: 96px; padding-bottom: 110px; }
+  .hero-copy { max-width: 640px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #22d3ee; margin-bottom: 26px; border: 1px solid #1c3a44; padding: 8px 15px; border-radius: 999px; background: rgba(34,211,238,0.05); }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; animation: pulseDot 2s ease-in-out infinite; }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1.03; font-weight: 600; color: #f6f9fd; margin: 0 0 24px; letter-spacing: -0.02em; }
+  .hero-sub { font-size: 19px; line-height: 1.6; color: #9aa5b6; margin: 0 0 38px; max-width: 560px; }
+  .hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary { cursor: pointer; background: #22d3ee; color: #06080d !important; font-weight: 700; font-size: 15px; padding: 16px 32px; border-radius: 11px; box-shadow: 0 10px 34px rgba(34,211,238,0.32); }
+  .btn-ghost { cursor: pointer; color: #cdd6e3 !important; font-weight: 600; font-size: 15px; padding: 16px 28px; border-radius: 11px; border: 1px solid #2a3648; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 60px; font-family: 'JetBrains Mono', monospace; flex-wrap: wrap; }
+  .hero-stats .num { font-size: 30px; color: #f3f6fb; font-weight: 500; }
+  .hero-stats .lbl { font-size: 12px; color: #6b7688; margin-top: 5px; }
+
+  /* ===== Trust strip ===== */
+  .trust { border-top: 1px solid #121926; border-bottom: 1px solid #121926; background: #080b12; }
+  .trust-inner { padding-top: 26px; padding-bottom: 26px; display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
+  .trust-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f6b7d; }
+  .trust-names { display: flex; gap: 30px; flex-wrap: wrap; font-size: 15px; font-weight: 600; color: #8b95a7; }
+
+  /* ===== Sections ===== */
+  .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; font-weight: 600; color: #f6f9fd; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .section-head p { font-size: 17px; line-height: 1.6; color: #8b95a7; margin: 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 16px; padding: 30px 28px; transition: border-color .2s, box-shadow .2s; }
+  .card:hover { border-color: #244a56; box-shadow: 0 18px 50px rgba(0,0,0,0.4); }
+  .card .num-chip { width: 44px; height: 44px; border-radius: 11px; background: rgba(34,211,238,0.1); border: 1px solid #1f3d47; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; color: #22d3ee; font-size: 15px; font-weight: 500; }
+  .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #f3f6fb; margin: 0 0 10px; }
+  .card p { font-size: 15px; line-height: 1.6; color: #8b95a7; margin: 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .step { position: relative; padding: 0 20px; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .step-num { width: 46px; height: 46px; border-radius: 50%; background: #0a0e16; border: 1.5px solid #22d3ee; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; color: #22d3ee; font-size: 15px; font-weight: 500; box-shadow: 0 0 24px rgba(34,211,238,0.28); flex-shrink: 0; }
+  .step-line { flex: 1; height: 1px; background: linear-gradient(90deg, #22d3ee55, #22d3ee11); }
+  .step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 9px; }
+  .step p { font-size: 14px; line-height: 1.6; color: #8b95a7; margin: 0; }
+
+  /* ===== Pipeline showcase ===== */
+  .showcase { background: radial-gradient(90% 130% at 15% 0%, #10202b 0%, #0a0e16 55%, #080b12 100%); border: 1px solid #1a2230; border-radius: 22px; padding: 54px 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .showcase h2 { font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.12; font-weight: 600; color: #f6f9fd; margin: 0 0 18px; letter-spacing: -0.02em; }
+  .showcase .lead { font-size: 16px; line-height: 1.65; color: #9aa5b6; margin: 0 0 26px; }
+  .checks { display: flex; flex-direction: column; gap: 14px; }
+  .checks div { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #cdd6e3; }
+  .checks span { color: #22d3ee; }
+  .terminal { background: #070a10; border: 1px solid #1a2230; border-radius: 14px; padding: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; box-shadow: inset 0 0 40px rgba(0,0,0,0.4); overflow-x: auto; }
+  .term-dots { display: flex; gap: 7px; margin-bottom: 16px; }
+  .term-dots span { width: 11px; height: 11px; border-radius: 50%; background: #2a3648; }
+
+  /* ===== CTA band ===== */
+  .cta-band { background: linear-gradient(135deg, #0e2530 0%, #0b1420 100%); border: 1px solid #1f3d47; border-radius: 22px; padding: 64px; text-align: center; position: relative; overflow: hidden; }
+  .cta-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 120% at 50% 0%, rgba(34,211,238,0.12), transparent 70%); }
+  .cta-band > div { position: relative; }
+  .cta-band h2 { font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; font-weight: 600; color: #f6f9fd; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .cta-band p { font-size: 17px; color: #9aa5b6; margin: 0 auto 32px; max-width: 520px; }
+  .cta-band a { cursor: pointer; display: inline-block; background: #22d3ee; color: #06080d !important; font-weight: 700; font-size: 16px; padding: 17px 40px; border-radius: 12px; box-shadow: 0 12px 40px rgba(34,211,238,0.35); }
+
+  /* ===== Page headers ===== */
+  .page-head h1 { font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.06; font-weight: 600; color: #f6f9fd; margin: 0 0 18px; letter-spacing: -0.02em; }
+  .page-head p { font-size: 18px; line-height: 1.6; color: #8b95a7; margin: 0; }
+
+  /* ===== Platform ===== */
+  .service-card { background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-left: 3px solid #22d3ee; border-radius: 14px; padding: 28px 26px; transition: border-color .2s, transform .2s; }
+  .service-card:hover { border-color: #244a56; border-left-color: #22d3ee; transform: translateY(-4px); }
+  .service-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 10px; }
+  .service-card p { font-size: 14.5px; line-height: 1.6; color: #8b95a7; margin: 0; }
+  .layers-box { background: radial-gradient(90% 130% at 85% 0%, #10202b 0%, #0a0e16 55%, #080b12 100%); border: 1px solid #1a2230; border-radius: 22px; padding: 52px; }
+  .layers-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; color: #f6f9fd; margin: 0 0 34px; letter-spacing: -0.02em; }
+  .layer-row { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 22px 0; border-top: 1px solid #1a2230; align-items: baseline; }
+  .layer-row .name { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #22d3ee; letter-spacing: 0.06em; }
+  .layer-row .desc { font-size: 15.5px; line-height: 1.6; color: #9aa5b6; }
+
+  /* ===== Pricing ===== */
+  .tier { background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 18px; padding: 34px 30px; display: flex; flex-direction: column; position: relative; }
+  .tier.featured { background: linear-gradient(180deg, #0f2530 0%, #0b1420 100%); border-color: #22d3ee; }
+  .tier .badge { position: absolute; top: 20px; right: 24px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #06080d; background: #22d3ee; padding: 4px 10px; border-radius: 999px; }
+  .tier .name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #f3f6fb; margin-bottom: 8px; }
+  .tier .tagline { font-size: 14px; color: #8b95a7; margin: 0 0 22px; line-height: 1.5; min-height: 42px; }
+  .tier .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .tier .price { font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #f6f9fd; }
+  .tier .unit { font-size: 14px; color: #6b7688; }
+  .tier .rule { height: 1px; background: #1a2230; margin: 24px 0; }
+  .tier .perks { display: flex; flex-direction: column; gap: 13px; flex: 1; }
+  .tier .perks div { display: flex; align-items: flex-start; gap: 11px; font-size: 14.5px; color: #cdd6e3; line-height: 1.5; }
+  .tier .perks span { color: #22d3ee; flex-shrink: 0; }
+  .tier .tier-cta { cursor: pointer; text-align: center; margin-top: 28px; color: #cdd6e3; background: transparent; border: 1px solid #2a3648; font-weight: 700; font-size: 14.5px; padding: 14px; border-radius: 10px; }
+  .tier.featured .tier-cta { color: #06080d; background: #22d3ee; border-color: #22d3ee; }
+  .pricing-note { text-align: center; color: #5f6b7d; font-size: 14px; margin: 40px 0 0; }
+
+  /* ===== Contact ===== */
+  .contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 30px; }
+  .panel { background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 18px; padding: 36px; }
+  .panel h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 24px; }
+  .info-list { display: flex; flex-direction: column; gap: 22px; font-size: 15px; line-height: 1.55; }
+  .info-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 5px; }
+  .info-val { color: #cdd6e3; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .field { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6; }
+  .field input, .field textarea { background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px; }
+  .field textarea { resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: #22d3ee; }
+  .btn-submit { width: 100%; background: #22d3ee; color: #06080d; border: none; border-radius: 10px; padding: 15px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(34,211,238,0.3); }
+  .form-status { margin: 14px 0 0; font-size: 14.5px; color: #34d399; display: none; }
+  .form-status.show { display: block; }
+
+  /* ===== Footer ===== */
+  footer { border-top: 1px solid #141b27; background: #080b12; }
+  .footer-main { padding-top: 48px; padding-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+  .footer-brand { max-width: 340px; }
+  .footer-brand img { height: 46px; border-radius: 8px; margin-bottom: 16px; }
+  .footer-brand p { font-size: 14px; line-height: 1.6; color: #6b7688; margin: 0; }
+  .footer-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .footer-col { display: flex; flex-direction: column; gap: 12px; }
+  .footer-col .col-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 4px; }
+  .footer-col a { cursor: pointer; font-size: 14px; color: #9aa5b6; }
+  .footer-col a:hover { color: #cdd6e3; }
+  .footer-bottom { padding-top: 22px; padding-bottom: 22px; border-top: 1px solid #141b27; display: flex; justify-content: space-between; font-size: 13px; color: #4e5867; flex-wrap: wrap; gap: 10px; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1000px) {
+    .grid3 { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+    .showcase, .contact-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 48px; }
+    .page-head h1 { font-size: 42px; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    nav { gap: 18px; }
+    nav a.nav-link { font-size: 13px; }
+    .nav-inner { flex-wrap: wrap; gap: 12px; }
+    .grid3, .steps, .form-row { grid-template-columns: 1fr; }
+    .layer-row { grid-template-columns: 1fr; gap: 8px; }
+    .hero h1 { font-size: 38px; }
+    .page-head h1 { font-size: 34px; }
+    .section-head h2 { font-size: 32px; }
+    .cta-band { padding: 44px 24px; }
+    .showcase { padding: 32px 24px; }
+    .layers-box { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ STICKY NAV ============ -->
+<header>
+  <div class="wrap nav-inner">
+    <a href="#/" class="brand" aria-label="Infotech home">
+      <img src="assets/infotech-mark-trim.png" alt="Infotech">
+      <span style="display:flex;flex-direction:column;line-height:1.1;">
+        <span class="brand-name">Infotech</span>
+        <span class="brand-sub">A Division of HOFBE Groups</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <a class="nav-link" href="#/" data-nav="home">Home</a>
+      <a class="nav-link" href="#/platform" data-nav="platform">Platform</a>
+      <a class="nav-link" href="#/pricing" data-nav="pricing">Pricing</a>
+      <a class="nav-link" href="#/contact" data-nav="contact">Contact</a>
+      <a class="btn-cta" href="#/contact">Request demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main data-page="home">
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="dot"></span>Automated agentic delivery</div>
+        <h1>Ship industrial-grade software, built and deployed by agents.</h1>
+        <p class="hero-sub">Infotech turns your requirements into production applications — architected, built, tested and deployed by an autonomous agentic system on one unified platform.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#/contact">Request a demo</a>
+          <a class="btn-ghost" href="#/platform">See the platform →</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num">10×</div><div class="lbl">faster to production</div></div>
+          <div><div class="num">99.9%</div><div class="lbl">deploy reliability</div></div>
+          <div><div class="num">24/7</div><div class="lbl">autonomous ops</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust">
+    <div class="wrap trust-inner">
+      <span class="trust-label">Industrial-standard delivery for</span>
+      <div class="trust-names">
+        <span>Fintech</span><span>Healthcare</span><span>Logistics</span><span>Manufacturing</span><span>Public Sector</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="wrap" style="padding-top:100px;padding-bottom:20px;">
+    <div class="section-head" style="max-width:680px;margin-bottom:56px;">
+      <div class="kicker">The system</div>
+      <h2>One agentic system across the whole delivery lifecycle.</h2>
+      <p>No handoffs, no glue code, no fragmented tooling. Infotech agents own every stage from requirement to running production application.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="num-chip">01</div><h3>Agentic architecture</h3><p>Agents translate your requirements into a complete, industrial-standard system design — data models, services and infrastructure.</p></div>
+      <div class="card"><div class="num-chip">02</div><h3>Autonomous build &amp; test</h3><p>Production-grade code is generated, reviewed and tested to enterprise standards before anything ships.</p></div>
+      <div class="card"><div class="num-chip">03</div><h3>One unified deploy</h3><p>Ship to your cloud through a single pipeline — no glue code, no fragmented tooling, no manual handoffs.</p></div>
+      <div class="card"><div class="num-chip">04</div><h3>Continuous operations</h3><p>Agents monitor, patch, and scale your applications 24/7, resolving issues before they reach your users.</p></div>
+      <div class="card"><div class="num-chip">05</div><h3>Security &amp; compliance</h3><p>SOC 2 and ISO 27001 frameworks are built into every stage, with guardrails enforced by default.</p></div>
+      <div class="card"><div class="num-chip">06</div><h3>Full visibility</h3><p>Every agent action is logged in a complete audit trail, so your teams keep governance and control.</p></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="wrap" style="padding-top:100px;padding-bottom:100px;">
+    <div class="section-head" style="text-align:center;max-width:640px;margin:0 auto 60px;">
+      <div class="kicker">How it works</div>
+      <h2>From requirement to production in one pipeline.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><div class="step-line"></div></div>
+        <h3>Describe</h3><p>Share your requirements — a spec, a brief, or a conversation with our team.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><div class="step-line"></div></div>
+        <h3>Architect</h3><p>Agents design the system and confirm the plan with your stakeholders.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><div class="step-line"></div></div>
+        <h3>Build &amp; test</h3><p>Code is generated and validated against industrial-standard quality gates.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><div class="step-line"></div></div>
+        <h3>Deploy &amp; operate</h3><p>The application ships to your cloud and runs under continuous autonomous ops.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE SHOWCASE -->
+  <section class="wrap" style="padding-bottom:100px;">
+    <div class="showcase">
+      <div>
+        <div class="kicker">Unified platform</div>
+        <h2>Every environment. One control plane.</h2>
+        <p class="lead">Agents provision, build, and ship to your cloud with a full audit trail of every action — so enterprise teams keep governance while moving at machine speed.</p>
+        <div class="checks">
+          <div><span>✓</span> SOC 2 &amp; ISO 27001 frameworks built in</div>
+          <div><span>✓</span> Deploy to AWS, Azure, GCP or on-prem</div>
+          <div><span>✓</span> Full audit trail across every agent action</div>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <div style="color:#5f6b7d;">$ infotech deploy --requirements spec.md</div>
+        <div style="color:#22d3ee;">→ agent:architect  designing system…  <span style="color:#34d399;">ok</span></div>
+        <div style="color:#22d3ee;">→ agent:builder    generating services… <span style="color:#34d399;">ok</span></div>
+        <div style="color:#22d3ee;">→ agent:qa         running test suite…  <span style="color:#34d399;">ok</span></div>
+        <div style="color:#22d3ee;">→ agent:deploy     shipping to prod…    <span style="color:#34d399;">ok</span></div>
+        <div style="color:#cdd6e3;">✓ live at https://app.acme.com <span style="color:#5f6b7d;">(3m 12s)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="wrap" style="padding-bottom:100px;">
+    <div class="cta-band">
+      <div>
+        <h2>See your first app built by agents.</h2>
+        <p>Book a live demo and watch Infotech turn a requirement into a deployed, production-grade application.</p>
+        <a href="#/contact">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PLATFORM ============ -->
+<main data-page="platform">
+  <div class="wrap" style="padding-top:84px;padding-bottom:100px;">
+    <div class="page-head" style="max-width:720px;margin-bottom:60px;">
+      <div class="kicker">Platform &amp; Services</div>
+      <h1>A full spectrum of IT delivery, run by one agentic system.</h1>
+      <p>From strategy to implementation, deployment, and 24/7 operations — Infotech is your complete technology partner, with autonomous agents doing the heavy lifting on a single unified platform.</p>
+    </div>
+    <div class="grid3" style="margin-bottom:90px;">
+      <div class="service-card"><h3>IT Consulting &amp; Strategy</h3><p>Strategic planning that aligns technology with your business goals and maps a roadmap for digital transformation.</p></div>
+      <div class="service-card"><h3>Software Development</h3><p>Custom applications — web, mobile and backend — built to be scalable, secure and production-ready by our agentic system.</p></div>
+      <div class="service-card"><h3>Cloud Solutions</h3><p>Migration, implementation and management of cloud infrastructure, optimized for cost, scale and security.</p></div>
+      <div class="service-card"><h3>Cybersecurity &amp; Protection</h3><p>Risk assessment, penetration testing and advanced security frameworks to protect your digital assets.</p></div>
+      <div class="service-card"><h3>Network Management</h3><p>Design, deployment and management of robust network infrastructure with optimal performance and reliability.</p></div>
+      <div class="service-card"><h3>IT Support &amp; Maintenance</h3><p>24/7 technical support and proactive maintenance to keep your systems running with minimal downtime.</p></div>
+      <div class="service-card"><h3>Database Solutions</h3><p>Database design, optimization and management — from architecture planning to backup and recovery.</p></div>
+      <div class="service-card"><h3>System Integration</h3><p>Seamless integration of disparate systems and applications for smooth data flow across your enterprise.</p></div>
+      <div class="service-card"><h3>Digital Transformation</h3><p>End-to-end modernization of your business processes to unlock new opportunities in the digital economy.</p></div>
+    </div>
+    <div class="layers-box">
+      <h2>How the system fits together</h2>
+      <div>
+        <div class="layer-row"><div class="name">Requirement layer</div><div class="desc">Specs, briefs and conversations are captured and structured into a machine-readable definition of what to build.</div></div>
+        <div class="layer-row"><div class="name">Agent orchestration</div><div class="desc">Specialized agents — architect, builder, QA and deploy — coordinate on a single control plane with shared context.</div></div>
+        <div class="layer-row"><div class="name">Delivery pipeline</div><div class="desc">Build, test and deployment run as one automated flow with quality gates and full audit logging at each step.</div></div>
+        <div class="layer-row"><div class="name">Operations layer</div><div class="desc">Live applications are monitored, patched and scaled continuously across AWS, Azure, GCP or on-prem.</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PRICING ============ -->
+<main data-page="pricing">
+  <div class="wrap" style="padding-top:84px;padding-bottom:100px;">
+    <div class="page-head" style="text-align:center;max-width:640px;margin:0 auto 56px;">
+      <div class="kicker">Pricing</div>
+      <h1>Engagements that scale with you.</h1>
+      <p>Start with a pilot, scale to a program, or run Infotech as your embedded delivery org. All tiers include the unified agentic platform.</p>
+    </div>
+    <div class="grid3" style="align-items:stretch;">
+      <div class="tier">
+        <div class="name">Pilot</div>
+        <p class="tagline">Prove the model on one real application.</p>
+        <div class="price-row"><span class="price">$25k</span><span class="unit">/ project</span></div>
+        <div class="rule"></div>
+        <div class="perks">
+          <div><span>✓</span> One production application</div>
+          <div><span>✓</span> Agentic build &amp; deploy</div>
+          <div><span>✓</span> Deploy to your cloud</div>
+          <div><span>✓</span> Business-hours support</div>
+          <div><span>✓</span> 4–6 week delivery</div>
+        </div>
+        <a class="tier-cta" href="#/contact">Start a pilot</a>
+      </div>
+      <div class="tier featured">
+        <div class="badge">Most popular</div>
+        <div class="name">Scale</div>
+        <p class="tagline">A continuous delivery program for your roadmap.</p>
+        <div class="price-row"><span class="price">$18k</span><span class="unit">/ month</span></div>
+        <div class="rule"></div>
+        <div class="perks">
+          <div><span>✓</span> Unlimited applications</div>
+          <div><span>✓</span> Dedicated agent capacity</div>
+          <div><span>✓</span> Multi-cloud deployment</div>
+          <div><span>✓</span> 24/7 autonomous operations</div>
+          <div><span>✓</span> Priority support &amp; SLA</div>
+          <div><span>✓</span> Quarterly business reviews</div>
+        </div>
+        <a class="tier-cta" href="#/contact">Request a demo</a>
+      </div>
+      <div class="tier">
+        <div class="name">Enterprise</div>
+        <p class="tagline">Infotech as your embedded delivery org.</p>
+        <div class="price-row"><span class="price">Custom</span><span class="unit"></span></div>
+        <div class="rule"></div>
+        <div class="perks">
+          <div><span>✓</span> Everything in Scale</div>
+          <div><span>✓</span> On-prem &amp; air-gapped options</div>
+          <div><span>✓</span> Custom compliance frameworks</div>
+          <div><span>✓</span> Dedicated success team</div>
+          <div><span>✓</span> Security review &amp; DPA</div>
+          <div><span>✓</span> Volume pricing</div>
+        </div>
+        <a class="tier-cta" href="#/contact">Talk to sales</a>
+      </div>
+    </div>
+    <p class="pricing-note">All tiers include SOC 2 &amp; ISO frameworks, full audit trails, and deployment to your cloud. Need something custom? <a href="#/contact">Talk to us →</a></p>
+  </div>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<main data-page="contact">
+  <div class="wrap" style="padding-top:84px;padding-bottom:100px;">
+    <div class="page-head" style="text-align:center;max-width:620px;margin:0 auto 56px;">
+      <div class="kicker">Contact</div>
+      <h1>Get in touch with Infotech.</h1>
+      <p>Tell us what you want to build. We'll show you how the agentic system delivers it.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="panel">
+        <h3>Contact information</h3>
+        <div class="info-list">
+          <div><div class="info-label">Email</div><div class="info-val">info@hofbegroups.com</div></div>
+          <div><div class="info-label">Phone</div><div class="info-val">+971 544 533 953</div></div>
+          <div><div class="info-label">Headquarters</div><div class="info-val">HOFBE Groups<br>Block B, Office – B53-193<br>University City<br>Sharjah, United Arab Emirates</div></div>
+          <div><div class="info-label">Business hours</div><div class="info-val">Mon–Fri: 9:00 AM – 6:00 PM<br>Sat: 10:00 AM – 4:00 PM<br>Sun: Closed</div></div>
+          <div><div class="info-label">Support</div><div style="color:#22d3ee;">Available 24/7 for emergencies</div></div>
+        </div>
+      </div>
+      <form class="panel" id="contact-form" novalidate>
+        <h3>Send us a message</h3>
+        <div class="form-row">
+          <label class="field">Full name *<input type="text" name="name" required placeholder="Jane Doe"></label>
+          <label class="field">Email *<input type="email" name="email" required placeholder="jane@company.com"></label>
+        </div>
+        <div class="form-row">
+          <label class="field">Company<input type="text" name="company" placeholder="Acme Inc."></label>
+          <label class="field">Phone<input type="tel" name="phone" placeholder="+971 50 000 0000"></label>
+        </div>
+        <label class="field" style="margin-bottom:18px;">What do you want to build? *<textarea name="message" required rows="4" placeholder="Tell us about the application or system you need…"></textarea></label>
+        <button type="submit" class="btn-submit">Send message</button>
+        <p class="form-status" id="form-status" role="status">✓ Thanks — our team will be in touch shortly.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <img src="assets/infotech-lockup-trim.png" alt="HOFBE Infotech">
+      <p>Industrial-standard applications, built and deployed by an autonomous agentic system. A division of HOFBE Groups.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="col-title">Product</div>
+        <a href="#/platform">Platform</a>
+        <a href="#/pricing">Pricing</a>
+        <a href="#/contact">Request demo</a>
+      </div>
+      <div class="footer-col">
+        <div class="col-title">Company</div>
+        <a href="#/contact">Contact</a>
+        <a href="https://hofbegroups.com" target="_blank" rel="noopener noreferrer">HOFBE Groups ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Infotech — A Division of HOFBE Groups. All rights reserved.</span>
+    <span class="mono">info@hofbegroups.com</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
+<script>
+(function () {
+  'use strict';
+  var PAGES = ['home', 'platform', 'pricing', 'contact'];
+  var TITLES = {
+    home: 'Infotech — A Division of HOFBE Groups',
+    platform: 'Platform & Services — Infotech',
+    pricing: 'Pricing — Infotech',
+    contact: 'Contact — Infotech'
+  };
+
+  function currentPage() {
+    var h = location.hash.replace(/^#\/?/, '');
+    return PAGES.indexOf(h) !== -1 ? h : 'home';
+  }
+
+  function route() {
+    var page = currentPage();
+    document.querySelectorAll('[data-page]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-page') === page);
+    });
+    document.querySelectorAll('[data-nav]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-nav') === page);
+    });
+    document.title = TITLES[page];
+    window.scrollTo(0, 0);
+    if (page === 'home') startHero(); else stopHero();
+  }
+
+  /* ===== Contact form (prototype behavior: client-side only) ===== */
+  var form = document.getElementById('contact-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.reset();
+    document.getElementById('form-status').classList.add('show');
+  });
+
+  /* ===== Three.js hero ===== */
+  var rafId = null, heroInited = false, heroObjects = null;
+
+  function startHero() {
+    if (heroInited) { if (!rafId && heroObjects) animate(); return; }
+    waitThree(0);
+  }
+  function stopHero() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+  function waitThree(t) {
+    if (currentPage() !== 'home') return;
+    if (window.THREE) { initHero(); return; }
+    if (t > 80) return; // ponytail: CDN blocked → static gradient hero, no error
+    setTimeout(function () { waitThree(t + 1); }, 100);
+  }
+  function initHero() {
+    var THREE = window.THREE;
+    var canvas = document.getElementById('hero-canvas');
+    if (!canvas || heroInited) return;
+    heroInited = true;
+
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    function resize() {
+      var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+
+    var group = new THREE.Group();
+    group.position.x = 2.0;
+    scene.add(group);
+    group.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.75, 1)),
+      new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 })
+    ));
+    group.add(new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.72, 1),
+      new THREE.MeshBasicMaterial({ color: 0x0e3b47, transparent: true, opacity: 0.32 })
+    ));
+    var core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.62, 0),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.85 })
+    );
+    group.add(core);
+
+    var count = 950, pos = new Float32Array(count * 3);
+    for (var i = 0; i < count; i++) {
+      var r = 4.6 * (0.35 + Math.random() * 0.65),
+          t = Math.random() * Math.PI * 2,
+          p = Math.acos(2 * Math.random() - 1);
+      pos[i * 3] = r * Math.sin(p) * Math.cos(t);
+      pos[i * 3 + 1] = r * Math.sin(p) * Math.sin(t);
+      pos[i * 3 + 2] = r * Math.cos(p);
+    }
+    var pgeo = new THREE.BufferGeometry();
+    pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var pts = new THREE.Points(pgeo, new THREE.PointsMaterial({
+      color: 0x22d3ee, size: 0.032, transparent: true, opacity: 0.7,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    pts.position.x = 2.0;
+    scene.add(pts);
+
+    camera.position.set(0, 0.2, 5.4);
+    heroObjects = { renderer: renderer, scene: scene, camera: camera, group: group, core: core, pts: pts };
+    animate();
+  }
+  function animate() {
+    var o = heroObjects;
+    o.group.rotation.y += 0.0035;
+    o.group.rotation.x += 0.0016;
+    o.core.rotation.y -= 0.01;
+    o.pts.rotation.y += 0.0008;
+    o.renderer.render(o.scene, o.camera);
+    rafId = requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

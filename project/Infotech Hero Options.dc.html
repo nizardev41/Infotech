@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a0c12; }
+  a { color: inherit; text-decoration: none; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
+</helmet>
+<section style="padding: 56px 64px 96px; background: #0a0c12; min-height: 100vh; font-family: 'Manrope', system-ui, sans-serif;">
+  <div style="max-width: 900px; margin-bottom: 44px;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #22d3ee; margin-bottom: 14px;">Turn 1 · Hero directions</div>
+    <h1 style="font-family: 'Space Grotesk', sans-serif; color: #f3f6fb; font-size: 34px; line-height: 1.15; margin: 0 0 12px; font-weight: 600;">Infotech — agentic delivery platform</h1>
+    <p style="color: #8b95a7; font-size: 16px; line-height: 1.6; margin: 0; max-width: 720px;">Three dark, neon WebGL hero directions. Same product, same copy spine — different 3D metaphor for the automated agentic system. Reference an option by its badge (<a href="#1a" style="color:#22d3ee;">1a</a>, <a href="#1b" style="color:#22d3ee;">1b</a>, <a href="#1c" style="color:#22d3ee;">1c</a>) and I'll expand it into the full site.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+
+    <!-- OPTION 1A -->
+    <div id="1a" style="position: relative; width: 1360px; height: 820px; background: radial-gradient(120% 90% at 72% 18%, #10202b 0%, #0a0e16 45%, #06080d 100%); border: 1px solid #1b2432; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.5);">
+      <canvas id="scene-a" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+      <div style="position: absolute; top: 22px; left: 24px; z-index: 5; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #06080d; background: #22d3ee; padding: 5px 12px; border-radius: 999px;">1a · Agentic Core</div>
+      <div style="position: relative; z-index: 4; height: 100%; display: flex; flex-direction: column; padding: 34px 60px 56px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #f3f6fb; letter-spacing: -0.01em;">Infotech</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5f6b7d;">A Division of HOFBE Groups</span>
+          </div>
+          <nav style="display: flex; gap: 34px; align-items: center; font-size: 14px; color: #b6c0d0; font-weight: 500;">
+            <a href="#1a">Platform</a><a href="#1a">Services</a><a href="#1a">Pricing</a><a href="#1a">Contact</a>
+            <a href="#1a" style="color:#06080d; background:#22d3ee; padding:9px 18px; border-radius:8px; font-weight:600;">Request demo</a>
+          </nav>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 620px;">
+          <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #22d3ee; margin-bottom: 22px; width: fit-content; border: 1px solid #1c3a44; padding: 7px 14px; border-radius: 999px; background: rgba(34,211,238,0.05);">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; animation: pulseDot 2s ease-in-out infinite;"></span>Automated agentic delivery
+          </div>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 62px; line-height: 1.04; font-weight: 600; color: #f6f9fd; margin: 0 0 22px; letter-spacing: -0.02em;">Ship industrial-grade software, built and deployed by agents.</h2>
+          <p style="font-size: 19px; line-height: 1.6; color: #9aa5b6; margin: 0 0 36px; max-width: 540px;">Infotech turns your requirements into production applications — architected, built, tested and deployed by an autonomous agentic system on one unified platform.</p>
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <a href="#1a" style="background: #22d3ee; color: #06080d; font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 10px; box-shadow: 0 8px 30px rgba(34,211,238,0.35);">Request a demo</a>
+            <a href="#1a" style="color: #cdd6e3; font-weight: 600; font-size: 15px; padding: 15px 26px; border-radius: 10px; border: 1px solid #2a3648;">See the platform →</a>
+          </div>
+          <div style="display: flex; gap: 30px; margin-top: 52px; font-family: 'JetBrains Mono', monospace;">
+            <div><div style="font-size: 26px; color: #f3f6fb; font-weight: 500;">10×</div><div style="font-size: 12px; color: #6b7688; margin-top: 4px;">faster to production</div></div>
+            <div><div style="font-size: 26px; color: #f3f6fb; font-weight: 500;">99.9%</div><div style="font-size: 12px; color: #6b7688; margin-top: 4px;">deploy reliability</div></div>
+            <div><div style="font-size: 26px; color: #f3f6fb; font-weight: 500;">24/7</div><div style="font-size: 12px; color: #6b7688; margin-top: 4px;">autonomous ops</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 1B -->
+    <div id="1b" style="position: relative; width: 1360px; height: 820px; background: radial-gradient(120% 100% at 50% 120%, #1a1330 0%, #0c0a18 48%, #06060d 100%); border: 1px solid #241b38; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.5);">
+      <canvas id="scene-b" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+      <div style="position: absolute; top: 22px; left: 24px; z-index: 5; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #0c0a18; background: #a78bfa; padding: 5px 12px; border-radius: 999px;">1b · Deployment Pipeline</div>
+      <div style="position: relative; z-index: 4; height: 100%; display: flex; flex-direction: column; padding: 34px 60px 56px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #f3f6fb; letter-spacing: -0.01em;">Infotech</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6b6280;">A Division of HOFBE Groups</span>
+          </div>
+          <nav style="display: flex; gap: 34px; align-items: center; font-size: 14px; color: #bcb4cf; font-weight: 500;">
+            <a href="#1b">Platform</a><a href="#1b">Services</a><a href="#1b">Pricing</a><a href="#1b">Contact</a>
+            <a href="#1b" style="color:#0c0a18; background:#a78bfa; padding:9px 18px; border-radius:8px; font-weight:600;">Request demo</a>
+          </nav>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+          <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #c4b5fd; margin-bottom: 24px; border: 1px solid #34285099; padding: 7px 14px; border-radius: 999px; background: rgba(167,139,250,0.06);">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; animation: pulseDot 2s ease-in-out infinite;"></span>Requirements in · Production out
+          </div>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 66px; line-height: 1.03; font-weight: 600; color: #f6f9fd; margin: 0 0 24px; letter-spacing: -0.02em; max-width: 880px;">One unified pipeline<br>from idea to deployed app.</h2>
+          <p style="font-size: 19px; line-height: 1.6; color: #a29cb5; margin: 0 0 38px; max-width: 620px;">Infotech's agentic system carries every project across the full pipeline — design, build, test, deploy — with no handoffs, no glue code, no downtime.</p>
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <a href="#1b" style="background: #a78bfa; color: #0c0a18; font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 10px; box-shadow: 0 8px 30px rgba(167,139,250,0.4);">Request a demo</a>
+            <a href="#1b" style="color: #d7d0e6; font-weight: 600; font-size: 15px; padding: 15px 26px; border-radius: 10px; border: 1px solid #382c52;">See the platform →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION 1C -->
+    <div id="1c" style="position: relative; width: 1360px; height: 820px; background: radial-gradient(110% 90% at 26% 22%, #0d2620 0%, #08120f 46%, #05090a 100%); border: 1px solid #17342a; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.5);">
+      <canvas id="scene-c" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+      <div style="position: absolute; top: 22px; left: 24px; z-index: 5; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #05090a; background: #34d399; padding: 5px 12px; border-radius: 999px;">1c · Unified Lattice</div>
+      <div style="position: relative; z-index: 4; height: 100%; display: flex; flex-direction: column; padding: 34px 60px 56px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: baseline; gap: 12px;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #f3f6fb; letter-spacing: -0.01em;">Infotech</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5c6f65;">A Division of HOFBE Groups</span>
+          </div>
+          <nav style="display: flex; gap: 34px; align-items: center; font-size: 14px; color: #b0c3ba; font-weight: 500;">
+            <a href="#1c">Platform</a><a href="#1c">Services</a><a href="#1c">Pricing</a><a href="#1c">Contact</a>
+            <a href="#1c" style="color:#05090a; background:#34d399; padding:9px 18px; border-radius:8px; font-weight:600;">Request demo</a>
+          </nav>
+        </div>
+        <div style="flex: 1; display: flex; align-items: center;">
+          <div style="max-width: 600px; margin-left: auto; text-align: right;">
+            <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6ee7b7; margin-bottom: 22px; border: 1px solid #1e4a3a; padding: 7px 14px; border-radius: 999px; background: rgba(52,211,153,0.06);">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #34d399; animation: pulseDot 2s ease-in-out infinite;"></span>One unified system
+            </div>
+            <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; font-weight: 600; color: #f6f9fd; margin: 0 0 22px; letter-spacing: -0.02em;">Every service, one autonomous system.</h2>
+            <p style="font-size: 19px; line-height: 1.6; color: #9db0a7; margin: 0 0 36px; margin-left: auto; max-width: 520px;">Consulting, development, cloud and operations — Infotech runs the whole stack as a single agentic system that builds industrial-standard applications for your business.</p>
+            <div style="display: flex; gap: 14px; justify-content: flex-end;">
+              <a href="#1c" style="background: #34d399; color: #05090a; font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 10px; box-shadow: 0 8px 30px rgba(52,211,153,0.35);">Request a demo</a>
+              <a href="#1c" style="color: #cbe0d6; font-weight: 600; font-size: 15px; padding: 15px 26px; border-radius: 10px; border: 1px solid #24463a;">See the platform →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._loops = [];
+    this._waitForThree(0);
+  }
+  componentWillUnmount() {
+    (this._loops || []).forEach(id => cancelAnimationFrame(id));
+  }
+  _waitForThree(tries) {
+    if (window.THREE) { this._initAll(); return; }
+    if (tries > 80) return;
+    setTimeout(() => this._waitForThree(tries + 1), 100);
+  }
+  _initAll() {
+    try { this._sceneA(); } catch (e) { console.warn('sceneA', e); }
+    try { this._sceneB(); } catch (e) { console.warn('sceneB', e); }
+    try { this._sceneC(); } catch (e) { console.warn('sceneC', e); }
+  }
+  _setup(id) {
+    const THREE = window.THREE;
+    const canvas = document.getElementById(id);
+    if (!canvas) return null;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    camera.position.z = 5;
+    const resize = () => {
+      const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    return { THREE, renderer, scene, camera };
+  }
+  _particles(THREE, count, radius, color, size) {
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = radius * (0.4 + Math.random() * 0.6);
+      const t = Math.random() * Math.PI * 2;
+      const p = Math.acos(2 * Math.random() - 1);
+      pos[i*3] = r * Math.sin(p) * Math.cos(t);
+      pos[i*3+1] = r * Math.sin(p) * Math.sin(t);
+      pos[i*3+2] = r * Math.cos(p);
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({ color, size, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
+    return new THREE.Points(geo, mat);
+  }
+  _sceneA() {
+    const ctx = this._setup('scene-a'); if (!ctx) return;
+    const { THREE, renderer, scene, camera } = ctx;
+    const group = new THREE.Group(); scene.add(group);
+    const ico = new THREE.IcosahedronGeometry(1.7, 1);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(ico), new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 }));
+    group.add(edges);
+    const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(1.68, 1), new THREE.MeshBasicMaterial({ color: 0x0e3b47, transparent: true, opacity: 0.35 }));
+    group.add(inner);
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.85 }));
+    group.add(core);
+    const pts = this._particles(THREE, 900, 4.2, 0x22d3ee, 0.035); scene.add(pts);
+    camera.position.set(1.1, 0.2, 4.6);
+    const animate = () => {
+      group.rotation.y += 0.0035; group.rotation.x += 0.0016;
+      core.rotation.y -= 0.01;
+      pts.rotation.y += 0.0008;
+      renderer.render(scene, camera);
+      this._loops.push(requestAnimationFrame(animate));
+    };
+    animate();
+  }
+  _sceneB() {
+    const ctx = this._setup('scene-b'); if (!ctx) return;
+    const { THREE, renderer, scene, camera } = ctx;
+    const knotGeo = new THREE.TorusKnotGeometry(1.5, 0.42, 160, 24);
+    const knotPts = new THREE.Points(knotGeo, new THREE.PointsMaterial({ color: 0xa78bfa, size: 0.04, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+    scene.add(knotPts);
+    const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.6, 0)), new THREE.LineBasicMaterial({ color: 0x6d5bd0, transparent: true, opacity: 0.25 }));
+    scene.add(wire);
+    const pts = this._particles(THREE, 1100, 4.8, 0xc4b5fd, 0.03); scene.add(pts);
+    camera.position.set(0, 0, 5);
+    const animate = () => {
+      knotPts.rotation.y += 0.004; knotPts.rotation.z += 0.002;
+      wire.rotation.y -= 0.001; wire.rotation.x += 0.0009;
+      pts.rotation.y -= 0.0006;
+      renderer.render(scene, camera);
+      this._loops.push(requestAnimationFrame(animate));
+    };
+    animate();
+  }
+  _sceneC() {
+    const ctx = this._setup('scene-c'); if (!ctx) return;
+    const { THREE, renderer, scene, camera } = ctx;
+    const group = new THREE.Group(); scene.add(group);
+    const n = 3, gap = 1.15;
+    const boxGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
+    const mat = new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.85 });
+    const edgeGeo = new THREE.EdgesGeometry(boxGeo);
+    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) {
+      const cube = new THREE.LineSegments(edgeGeo, mat);
+      cube.position.set((x-(n-1)/2)*gap, (y-(n-1)/2)*gap, (z-(n-1)/2)*gap);
+      group.add(cube);
+    }
+    const centre = new THREE.Mesh(new THREE.BoxGeometry(0.5,0.5,0.5), new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.9 }));
+    group.add(centre);
+    const pts = this._particles(THREE, 800, 4.5, 0x6ee7b7, 0.03); scene.add(pts);
+    camera.position.set(0, 0, 6.2);
+    const animate = () => {
+      group.rotation.y += 0.0038; group.rotation.x += 0.0018;
+      const s = 1 + Math.sin(Date.now() * 0.0012) * 0.06;
+      group.scale.set(s, s, s);
+      pts.rotation.y += 0.0007;
+      renderer.render(scene, camera);
+      this._loops.push(requestAnimationFrame(animate));
+    };
+    animate();
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

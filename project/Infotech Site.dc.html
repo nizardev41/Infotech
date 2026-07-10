@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #06080d; }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes flowDash { to { stroke-dashoffset: -24; } }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+</style>
+</helmet>
+<div style="background: #06080d; color: #f3f6fb; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
+
+  <!-- ============ STICKY NAV ============ -->
+  <header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(6,8,13,0.72); border-bottom: 1px solid #141b27;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 15px 40px; display: flex; align-items: center; justify-content: space-between;">
+      <a onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 13px; cursor: pointer;">
+        <img src="assets/infotech-mark.png" alt="Infotech" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #1c2a30;">
+        <span style="display: flex; flex-direction: column; line-height: 1.1;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #f3f6fb; letter-spacing: -0.01em;">Infotech</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5f6b7d; letter-spacing: 0.04em;">A Division of HOFBE Groups</span>
+        </span>
+      </a>
+      <nav style="display: flex; gap: 32px; align-items: center;">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="4">
+          <a onClick="{{ item.onClick }}" style="cursor: pointer; font-size: 14px; font-weight: 600; color: {{ item.col }}; padding-bottom: 5px; border-bottom: 2px solid {{ item.bb }};">{{ item.label }}</a>
+        </sc-for>
+        <a onClick="{{ goDemo }}" style="cursor: pointer; color: #06080d; background: #22d3ee; padding: 10px 20px; border-radius: 9px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 22px rgba(34,211,238,0.28);">Request demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <!-- HERO -->
+    <section style="position: relative; min-height: 720px; background: radial-gradient(120% 90% at 78% 20%, #10202b 0%, #0a0e16 46%, #06080d 100%); overflow: hidden;">
+      <canvas id="hero-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+      <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 96px 40px 110px;">
+        <div style="max-width: 640px;">
+          <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #22d3ee; margin-bottom: 26px; border: 1px solid #1c3a44; padding: 8px 15px; border-radius: 999px; background: rgba(34,211,238,0.05);">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; animation: pulseDot 2s ease-in-out infinite;"></span>Automated agentic delivery
+          </div>
+          <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1.03; font-weight: 600; color: #f6f9fd; margin: 0 0 24px; letter-spacing: -0.02em;">Ship industrial-grade software, built and deployed by agents.</h1>
+          <p style="font-size: 19px; line-height: 1.6; color: #9aa5b6; margin: 0 0 38px; max-width: 560px;">Infotech turns your requirements into production applications — architected, built, tested and deployed by an autonomous agentic system on one unified platform.</p>
+          <div style="display: flex; gap: 14px; align-items: center;">
+            <a onClick="{{ goDemo }}" style="cursor: pointer; background: #22d3ee; color: #06080d; font-weight: 700; font-size: 15px; padding: 16px 32px; border-radius: 11px; box-shadow: 0 10px 34px rgba(34,211,238,0.32);">Request a demo</a>
+            <a onClick="{{ goPlatform }}" style="cursor: pointer; color: #cdd6e3; font-weight: 600; font-size: 15px; padding: 16px 28px; border-radius: 11px; border: 1px solid #2a3648;">See the platform →</a>
+          </div>
+          <div style="display: flex; gap: 40px; margin-top: 60px; font-family: 'JetBrains Mono', monospace;">
+            <div><div style="font-size: 30px; color: #f3f6fb; font-weight: 500;">10×</div><div style="font-size: 12px; color: #6b7688; margin-top: 5px;">faster to production</div></div>
+            <div><div style="font-size: 30px; color: #f3f6fb; font-weight: 500;">99.9%</div><div style="font-size: 12px; color: #6b7688; margin-top: 5px;">deploy reliability</div></div>
+            <div><div style="font-size: 30px; color: #f3f6fb; font-weight: 500;">24/7</div><div style="font-size: 12px; color: #6b7688; margin-top: 5px;">autonomous ops</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section style="border-top: 1px solid #121926; border-bottom: 1px solid #121926; background: #080b12;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 26px 40px; display: flex; align-items: center; gap: 34px; flex-wrap: wrap;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f6b7d;">Industrial-standard delivery for</span>
+        <div style="display: flex; gap: 30px; flex-wrap: wrap; font-size: 15px; font-weight: 600; color: #8b95a7;">
+          <span>Fintech</span><span>Healthcare</span><span>Logistics</span><span>Manufacturing</span><span>Public Sector</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 100px 40px 20px;">
+      <div style="max-width: 680px; margin-bottom: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px;">The system</div>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; font-weight: 600; color: #f6f9fd; margin: 0 0 16px; letter-spacing: -0.02em;">One agentic system across the whole delivery lifecycle.</h2>
+        <p style="font-size: 17px; line-height: 1.6; color: #8b95a7; margin: 0;">No handoffs, no glue code, no fragmented tooling. Infotech agents own every stage from requirement to running production application.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+        <sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
+          <div style="background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 16px; padding: 30px 28px;" style-hover="border-color: #244a56; box-shadow: 0 18px 50px rgba(0,0,0,0.4);">
+            <div style="width: 44px; height: 44px; border-radius: 11px; background: rgba(34,211,238,0.1); border: 1px solid #1f3d47; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; color: #22d3ee; font-size: 15px; font-weight: 500;">{{ f.num }}</div>
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #f3f6fb; margin: 0 0 10px;">{{ f.title }}</h3>
+            <p style="font-size: 15px; line-height: 1.6; color: #8b95a7; margin: 0;">{{ f.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 100px 40px;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto 60px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px;">How it works</div>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; font-weight: 600; color: #f6f9fd; margin: 0; letter-spacing: -0.02em;">From requirement to production in one pipeline.</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="position: relative; padding: 0 20px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+              <div style="width: 46px; height: 46px; border-radius: 50%; background: #0a0e16; border: 1.5px solid #22d3ee; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; color: #22d3ee; font-size: 15px; font-weight: 500; box-shadow: 0 0 24px rgba(34,211,238,0.28); flex-shrink: 0;">{{ s.num }}</div>
+              <div style="flex: 1; height: 1px; background: linear-gradient(90deg, #22d3ee55, #22d3ee11);"></div>
+            </div>
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 9px;">{{ s.title }}</h3>
+            <p style="font-size: 14px; line-height: 1.6; color: #8b95a7; margin: 0;">{{ s.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- PIPELINE SHOWCASE -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 0 40px 100px;">
+      <div style="background: radial-gradient(90% 130% at 15% 0%, #10202b 0%, #0a0e16 55%, #080b12 100%); border: 1px solid #1a2230; border-radius: 22px; padding: 54px 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px;">Unified platform</div>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.12; font-weight: 600; color: #f6f9fd; margin: 0 0 18px; letter-spacing: -0.02em;">Every environment. One control plane.</h2>
+          <p style="font-size: 16px; line-height: 1.65; color: #9aa5b6; margin: 0 0 26px;">Agents provision, build, and ship to your cloud with a full audit trail of every action — so enterprise teams keep governance while moving at machine speed.</p>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #cdd6e3;"><span style="color: #22d3ee;">✓</span> SOC 2 &amp; ISO 27001 frameworks built in</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #cdd6e3;"><span style="color: #22d3ee;">✓</span> Deploy to AWS, Azure, GCP or on-prem</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #cdd6e3;"><span style="color: #22d3ee;">✓</span> Full audit trail across every agent action</div>
+          </div>
+        </div>
+        <div style="background: #070a10; border: 1px solid #1a2230; border-radius: 14px; padding: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; box-shadow: inset 0 0 40px rgba(0,0,0,0.4);">
+          <div style="display: flex; gap: 7px; margin-bottom: 16px;"><span style="width:11px;height:11px;border-radius:50%;background:#2a3648;"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a3648;"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a3648;"></span></div>
+          <div style="color: #5f6b7d;">$ infotech deploy --requirements spec.md</div>
+          <div style="color: #22d3ee;">→ agent:architect  designing system…  <span style="color:#34d399;">ok</span></div>
+          <div style="color: #22d3ee;">→ agent:builder    generating services… <span style="color:#34d399;">ok</span></div>
+          <div style="color: #22d3ee;">→ agent:qa         running test suite…  <span style="color:#34d399;">ok</span></div>
+          <div style="color: #22d3ee;">→ agent:deploy     shipping to prod…    <span style="color:#34d399;">ok</span></div>
+          <div style="color: #cdd6e3;">✓ live at https://app.acme.com <span style="color:#5f6b7d;">(3m 12s)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section style="max-width: 1240px; margin: 0 auto 100px; padding: 0 40px;">
+      <div style="background: linear-gradient(135deg, #0e2530 0%, #0b1420 100%); border: 1px solid #1f3d47; border-radius: 22px; padding: 64px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; inset: 0; background: radial-gradient(60% 120% at 50% 0%, rgba(34,211,238,0.12), transparent 70%);"></div>
+        <div style="position: relative;">
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; font-weight: 600; color: #f6f9fd; margin: 0 0 16px; letter-spacing: -0.02em;">See your first app built by agents.</h2>
+          <p style="font-size: 17px; color: #9aa5b6; margin: 0 0 32px; max-width: 520px; margin-left: auto; margin-right: auto;">Book a live demo and watch Infotech turn a requirement into a deployed, production-grade application.</p>
+          <a onClick="{{ goDemo }}" style="cursor: pointer; display: inline-block; background: #22d3ee; color: #06080d; font-weight: 700; font-size: 16px; padding: 17px 40px; border-radius: 12px; box-shadow: 0 12px 40px rgba(34,211,238,0.35);">Request a demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ PLATFORM ============ -->
+  <sc-if value="{{ isPlatform }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1240px; margin: 0 auto; padding: 84px 40px 100px;">
+    <div style="max-width: 720px; margin-bottom: 60px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px;">Platform &amp; Services</div>
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.06; font-weight: 600; color: #f6f9fd; margin: 0 0 18px; letter-spacing: -0.02em;">A full spectrum of IT delivery, run by one agentic system.</h1>
+      <p style="font-size: 18px; line-height: 1.6; color: #8b95a7; margin: 0;">From strategy to implementation, deployment, and 24/7 operations — Infotech is your complete technology partner, with autonomous agents doing the heavy lifting on a single unified platform.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 90px;">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="9">
+        <div style="background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-left: 3px solid #22d3ee; border-radius: 14px; padding: 28px 26px;" style-hover="border-color: #244a56; border-left-color: #22d3ee; transform: translateY(-4px);">
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 10px;">{{ s.title }}</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #8b95a7; margin: 0;">{{ s.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background: radial-gradient(90% 130% at 85% 0%, #10202b 0%, #0a0e16 55%, #080b12 100%); border: 1px solid #1a2230; border-radius: 22px; padding: 52px;">
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; color: #f6f9fd; margin: 0 0 34px; letter-spacing: -0.02em;">How the system fits together</h2>
+      <div style="display: flex; flex-direction: column; gap: 0;">
+        <sc-for list="{{ layers }}" as="l" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 22px 0; border-top: 1px solid #1a2230; align-items: baseline;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #22d3ee; letter-spacing: 0.06em;">{{ l.name }}</div>
+            <div style="font-size: 15.5px; line-height: 1.6; color: #9aa5b6;">{{ l.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ============ PRICING ============ -->
+  <sc-if value="{{ isPricing }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1240px; margin: 0 auto; padding: 84px 40px 100px;">
+    <div style="text-align: center; max-width: 640px; margin: 0 auto 56px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px;">Pricing</div>
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.06; font-weight: 600; color: #f6f9fd; margin: 0 0 16px; letter-spacing: -0.02em;">Engagements that scale with you.</h1>
+      <p style="font-size: 18px; line-height: 1.6; color: #8b95a7; margin: 0;">Start with a pilot, scale to a program, or run Infotech as your embedded delivery org. All tiers include the unified agentic platform.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch;">
+      <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+        <div style="background: {{ t.bg }}; border: 1px solid {{ t.border }}; border-radius: 18px; padding: 34px 30px; display: flex; flex-direction: column; position: relative;">
+          <sc-if value="{{ t.featured }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: 20px; right: 24px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #06080d; background: #22d3ee; padding: 4px 10px; border-radius: 999px;">Most popular</div>
+          </sc-if>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #f3f6fb; margin-bottom: 8px;">{{ t.name }}</div>
+          <p style="font-size: 14px; color: #8b95a7; margin: 0 0 22px; line-height: 1.5; min-height: 42px;">{{ t.tagline }}</p>
+          <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #f6f9fd;">{{ t.price }}</span>
+            <span style="font-size: 14px; color: #6b7688;">{{ t.unit }}</span>
+          </div>
+          <div style="height: 1px; background: #1a2230; margin: 24px 0;"></div>
+          <div style="display: flex; flex-direction: column; gap: 13px; flex: 1;">
+            <sc-for list="{{ t.perks }}" as="p" hint-placeholder-count="5">
+              <div style="display: flex; align-items: flex-start; gap: 11px; font-size: 14.5px; color: #cdd6e3; line-height: 1.5;"><span style="color: #22d3ee; flex-shrink: 0;">✓</span> {{ p }}</div>
+            </sc-for>
+          </div>
+          <a onClick="{{ goDemo }}" style="cursor: pointer; text-align: center; margin-top: 28px; color: {{ t.ctaColor }}; background: {{ t.ctaBg }}; border: 1px solid {{ t.ctaBorder }}; font-weight: 700; font-size: 14.5px; padding: 14px; border-radius: 10px;">{{ t.cta }}</a>
+        </div>
+      </sc-for>
+    </div>
+    <p style="text-align: center; color: #5f6b7d; font-size: 14px; margin: 40px 0 0;">All tiers include SOC 2 &amp; ISO frameworks, full audit trails, and deployment to your cloud. Need something custom? <a onClick="{{ goDemo }}" style="cursor:pointer;">Talk to us →</a></p>
+  </main>
+  </sc-if>
+
+  <!-- ============ CONTACT ============ -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1240px; margin: 0 auto; padding: 84px 40px 100px;">
+    <div style="text-align: center; max-width: 620px; margin: 0 auto 56px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22d3ee; margin-bottom: 16px;">Contact</div>
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.06; font-weight: 600; color: #f6f9fd; margin: 0 0 16px; letter-spacing: -0.02em;">Get in touch with Infotech.</h1>
+      <p style="font-size: 18px; line-height: 1.6; color: #8b95a7; margin: 0;">Tell us what you want to build. We'll show you how the agentic system delivers it.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 30px;">
+      <div style="background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 18px; padding: 36px;">
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 24px;">Contact information</h3>
+        <div style="display: flex; flex-direction: column; gap: 22px; font-size: 15px; line-height: 1.55;">
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 5px;">Email</div><div style="color: #cdd6e3;">info@infotech.hofbegroups.com</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 5px;">Phone</div><div style="color: #cdd6e3;">+1 (555) 123-4567</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 5px;">Address</div><div style="color: #cdd6e3;">Technology Plaza<br>Business District<br>City, State 12345</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 5px;">Business hours</div><div style="color: #cdd6e3;">Mon–Fri: 9:00 AM – 6:00 PM<br>Sat: 10:00 AM – 4:00 PM<br>Sun: Closed</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 5px;">Support</div><div style="color: #22d3ee;">Available 24/7 for emergencies</div></div>
+        </div>
+      </div>
+      <form onSubmit="{{ onSubmit }}" style="background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 18px; padding: 36px;">
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #f3f6fb; margin: 0 0 24px;">Send us a message</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px;">
+          <label style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6;">Full name *<input type="text" required placeholder="Jane Doe" style="background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px;" style-focus="outline: none; border-color: #22d3ee;"></label>
+          <label style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6;">Email *<input type="email" required placeholder="jane@company.com" style="background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px;" style-focus="outline: none; border-color: #22d3ee;"></label>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px;">
+          <label style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6;">Company<input type="text" placeholder="Acme Inc." style="background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px;" style-focus="outline: none; border-color: #22d3ee;"></label>
+          <label style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6;">Phone<input type="tel" placeholder="+1 (555) 000-0000" style="background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px;" style-focus="outline: none; border-color: #22d3ee;"></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6; margin-bottom: 18px;">What do you want to build? *<textarea required rows="4" placeholder="Tell us about the application or system you need…" style="background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px; resize: vertical;" style-focus="outline: none; border-color: #22d3ee;"></textarea></label>
+        <button type="submit" style="width: 100%; background: #22d3ee; color: #06080d; border: none; border-radius: 10px; padding: 15px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(34,211,238,0.3);">Send message</button>
+      </form>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="border-top: 1px solid #141b27; background: #080b12;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 48px 40px 40px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap;">
+      <div style="max-width: 340px;">
+        <img src="assets/infotech-lockup.png" alt="HOFBE Infotech" style="height: 46px; border-radius: 8px; margin-bottom: 16px;">
+        <p style="font-size: 14px; line-height: 1.6; color: #6b7688; margin: 0;">Industrial-standard applications, built and deployed by an autonomous agentic system. A division of HOFBE Groups.</p>
+      </div>
+      <div style="display: flex; gap: 56px; flex-wrap: wrap;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 4px;">Product</div>
+          <a onClick="{{ goPlatform }}" style="cursor: pointer; font-size: 14px; color: #9aa5b6;">Platform</a>
+          <a onClick="{{ goPricing }}" style="cursor: pointer; font-size: 14px; color: #9aa5b6;">Pricing</a>
+          <a onClick="{{ goDemo }}" style="cursor: pointer; font-size: 14px; color: #9aa5b6;">Request demo</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5f6b7d; margin-bottom: 4px;">Company</div>
+          <a onClick="{{ goContact }}" style="cursor: pointer; font-size: 14px; color: #9aa5b6;">Contact</a>
+          <a href="https://hofbegroups.com" target="_blank" style="font-size: 14px; color: #9aa5b6;">HOFBE Groups ↗</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; border-top: 1px solid #141b27; display: flex; justify-content: space-between; font-size: 13px; color: #4e5867; flex-wrap: wrap; gap: 10px;">
+      <span>© 2026 Infotech — A Division of HOFBE Groups. All rights reserved.</span>
+      <span style="font-family: 'JetBrains Mono', monospace;">info@infotech.hofbegroups.com</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { page: 'home' };
+
+  componentDidMount() {
+    this._loop = null;
+    this._heroInited = false;
+    if (this.state.page === 'home') this._waitThree(0);
+  }
+  componentDidUpdate(_p, prev) {
+    if (prev.page !== this.state.page) {
+      if (this.state.page === 'home' && !this._heroInited) this._waitThree(0);
+      if (this.state.page !== 'home' && this._heroInited) this._teardown();
+    }
+  }
+  componentWillUnmount() { this._teardown(); }
+
+  _go(page) {
+    this.setState({ page });
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+  _waitThree(t) {
+    if (this.state.page !== 'home') return;
+    if (window.THREE && document.getElementById('hero-canvas')) { this._initHero(); return; }
+    if (t > 80) return;
+    setTimeout(() => this._waitThree(t + 1), 100);
+  }
+  _teardown() {
+    if (this._loop) cancelAnimationFrame(this._loop);
+    this._loop = null;
+    this._heroInited = false;
+  }
+  _initHero() {
+    const THREE = window.THREE;
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    this._heroInited = true;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    const resize = () => {
+      const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    resize();
+    const ro = new ResizeObserver(resize); ro.observe(canvas);
+
+    const group = new THREE.Group();
+    group.position.x = 2.0;
+    scene.add(group);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.75, 1)), new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 }));
+    group.add(edges);
+    group.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.72, 1), new THREE.MeshBasicMaterial({ color: 0x0e3b47, transparent: true, opacity: 0.32 })));
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 0), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.85 }));
+    group.add(core);
+
+    const count = 950, pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 4.6 * (0.35 + Math.random() * 0.65), t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+      pos[i*3] = r*Math.sin(p)*Math.cos(t); pos[i*3+1] = r*Math.sin(p)*Math.sin(t); pos[i*3+2] = r*Math.cos(p);
+    }
+    const pgeo = new THREE.BufferGeometry();
+    pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.032, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false }));
+    pts.position.x = 2.0;
+    scene.add(pts);
+
+    camera.position.set(0, 0.2, 5.4);
+    const animate = () => {
+      group.rotation.y += 0.0035; group.rotation.x += 0.0016; core.rotation.y -= 0.01; pts.rotation.y += 0.0008;
+      renderer.render(scene, camera);
+      this._loop = requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  renderVals() {
+    const page = this.state.page;
+    const mk = (label, key) => ({
+      label, key,
+      col: page === key ? '#f3f6fb' : '#8b95a7',
+      bb: page === key ? '#22d3ee' : 'transparent',
+      onClick: () => this._go(key)
+    });
+    return {
+      isHome: page === 'home', isPlatform: page === 'platform', isPricing: page === 'pricing', isContact: page === 'contact',
+      navItems: [ mk('Home','home'), mk('Platform','platform'), mk('Pricing','pricing'), mk('Contact','contact') ],
+      goHome: () => this._go('home'),
+      goPlatform: () => this._go('platform'),
+      goPricing: () => this._go('pricing'),
+      goContact: () => this._go('contact'),
+      goDemo: () => this._go('contact'),
+      onSubmit: (e) => { e.preventDefault(); alert('Thanks — our team will be in touch shortly.'); },
+      features: [
+        { num: '01', title: 'Agentic architecture', body: 'Agents translate your requirements into a complete, industrial-standard system design — data models, services and infrastructure.' },
+        { num: '02', title: 'Autonomous build & test', body: 'Production-grade code is generated, reviewed and tested to enterprise standards before anything ships.' },
+        { num: '03', title: 'One unified deploy', body: 'Ship to your cloud through a single pipeline — no glue code, no fragmented tooling, no manual handoffs.' },
+        { num: '04', title: 'Continuous operations', body: 'Agents monitor, patch, and scale your applications 24/7, resolving issues before they reach your users.' },
+        { num: '05', title: 'Security & compliance', body: 'SOC 2 and ISO 27001 frameworks are built into every stage, with guardrails enforced by default.' },
+        { num: '06', title: 'Full visibility', body: 'Every agent action is logged in a complete audit trail, so your teams keep governance and control.' }
+      ],
+      steps: [
+        { num: '1', title: 'Describe', body: 'Share your requirements — a spec, a brief, or a conversation with our team.' },
+        { num: '2', title: 'Architect', body: 'Agents design the system and confirm the plan with your stakeholders.' },
+        { num: '3', title: 'Build & test', body: 'Code is generated and validated against industrial-standard quality gates.' },
+        { num: '4', title: 'Deploy & operate', body: 'The application ships to your cloud and runs under continuous autonomous ops.' }
+      ],
+      services: [
+        { title: 'IT Consulting & Strategy', body: 'Strategic planning that aligns technology with your business goals and maps a roadmap for digital transformation.' },
+        { title: 'Software Development', body: 'Custom applications — web, mobile and backend — built to be scalable, secure and production-ready by our agentic system.' },
+        { title: 'Cloud Solutions', body: 'Migration, implementation and management of cloud infrastructure, optimized for cost, scale and security.' },
+        { title: 'Cybersecurity & Protection', body: 'Risk assessment, penetration testing and advanced security frameworks to protect your digital assets.' },
+        { title: 'Network Management', body: 'Design, deployment and management of robust network infrastructure with optimal performance and reliability.' },
+        { title: 'IT Support & Maintenance', body: '24/7 technical support and proactive maintenance to keep your systems running with minimal downtime.' },
+        { title: 'Database Solutions', body: 'Database design, optimization and management — from architecture planning to backup and recovery.' },
+        { title: 'System Integration', body: 'Seamless integration of disparate systems and applications for smooth data flow across your enterprise.' },
+        { title: 'Digital Transformation', body: 'End-to-end modernization of your business processes to unlock new opportunities in the digital economy.' }
+      ],
+      layers: [
+        { name: 'Requirement layer', desc: 'Specs, briefs and conversations are captured and structured into a machine-readable definition of what to build.' },
+        { name: 'Agent orchestration', desc: 'Specialized agents — architect, builder, QA and deploy — coordinate on a single control plane with shared context.' },
+        { name: 'Delivery pipeline', desc: 'Build, test and deployment run as one automated flow with quality gates and full audit logging at each step.' },
+        { name: 'Operations layer', desc: 'Live applications are monitored, patched and scaled continuously across AWS, Azure, GCP or on-prem.' }
+      ],
+      tiers: [
+        { name: 'Pilot', tagline: 'Prove the model on one real application.', price: '$25k', unit: '/ project', featured: false,
+          bg: 'linear-gradient(180deg, #0e131d 0%, #0b0f17 100%)', border: '#1a2230',
+          perks: ['One production application', 'Agentic build & deploy', 'Deploy to your cloud', 'Business-hours support', '4–6 week delivery'],
+          cta: 'Start a pilot', ctaColor: '#cdd6e3', ctaBg: 'transparent', ctaBorder: '#2a3648' },
+        { name: 'Scale', tagline: 'A continuous delivery program for your roadmap.', price: '$18k', unit: '/ month', featured: true,
+          bg: 'linear-gradient(180deg, #0f2530 0%, #0b1420 100%)', border: '#22d3ee',
+          perks: ['Unlimited applications', 'Dedicated agent capacity', 'Multi-cloud deployment', '24/7 autonomous operations', 'Priority support & SLA', 'Quarterly business reviews'],
+          cta: 'Request a demo', ctaColor: '#06080d', ctaBg: '#22d3ee', ctaBorder: '#22d3ee' },
+        { name: 'Enterprise', tagline: 'Infotech as your embedded delivery org.', price: 'Custom', unit: '', featured: false,
+          bg: 'linear-gradient(180deg, #0e131d 0%, #0b0f17 100%)', border: '#1a2230',
+          perks: ['Everything in Scale', 'On-prem & air-gapped options', 'Custom compliance frameworks', 'Dedicated success team', 'Security review & DPA', 'Volume pricing'],
+          cta: 'Talk to sales', ctaColor: '#cdd6e3', ctaBg: 'transparent', ctaBorder: '#2a3648' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

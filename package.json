@@ -1,0 +1,14 @@
+{
+  "name": "infotech-hofbe",
+  "version": "1.0.0",
+  "description": "Infotech marketing site — A Division of HOFBE Groups. Static site, no build step.",
+  "scripts": {
+    "start": "serve -l 5010 .",
+    "test": "playwright test"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "serve": "^14.2.6"
+  }
+}
