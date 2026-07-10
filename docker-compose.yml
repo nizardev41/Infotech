@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: infotech-site
+    container_name: infotech-site
+    ports:
+      - "5010:80"
+    restart: unless-stopped
