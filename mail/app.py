@@ -11,6 +11,23 @@ import time
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+def _load_env_file():
+    """Docker injects env vars itself; this covers bare `python app.py` runs."""
+    for p in (os.path.join(os.path.dirname(__file__), "..", ".env"), ".env"):
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        k, _, v = line.partition("=")
+                        # .env wins over stale machine-wide vars; Docker has no
+                        # .env in the image so compose-provided env is untouched
+                        os.environ[k.strip()] = v.strip()
+            return
+
+
+_load_env_file()
+
 for _k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASS"):
     if not os.environ.get(_k):
         raise SystemExit(_k + " not set - copy .env.example to .env and fill in your SMTP settings")
