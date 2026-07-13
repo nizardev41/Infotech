@@ -84,6 +84,31 @@ test("contact form reports failure when mail API is down", async ({ page }) => {
   await expect(form.getByLabel(/Full name/)).toHaveValue("Jane Doe");
 });
 
+test("contact page shows trust content and validates inline", async ({ page }) => {
+  await page.goto(BASE + "/#/contact");
+  // trust & promise content
+  await expect(page.getByText("What happens next")).toBeVisible();
+  await expect(page.getByText("NDA on request")).toBeVisible();
+  await expect(page.getByText(/never shared, never spammed/)).toBeVisible();
+
+  const form = page.locator("#contact-form");
+  // invalid email flagged on blur, error rendered under the field
+  await form.getByLabel(/Email/).fill("not-an-email");
+  await form.getByLabel(/Full name/).click();
+  await expect(form.locator(".field-err.show")).toHaveText(/valid email address/);
+
+  // empty submit → all three required fields flagged, first invalid focused
+  await form.getByLabel(/Email/).fill("");
+  await form.getByLabel(/Email/).blur();
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(form.locator(".field-err.show")).toHaveCount(3);
+  await expect(form.getByLabel(/Full name/)).toBeFocused();
+
+  // fixing a field clears its error as you type
+  await form.getByLabel(/Full name/).fill("Jane");
+  await expect(form.locator(".field-err.show")).toHaveCount(2);
+});
+
 test("request demo CTA routes to contact", async ({ page }) => {
   await gotoHome(page);
   await page.getByRole("navigation").getByText("Request demo").click();

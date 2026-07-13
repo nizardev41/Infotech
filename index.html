@@ -13,7 +13,8 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: #06080d; color: #f3f6fb; font-family: 'Manrope', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
-  a { color: #22d3ee; text-decoration: none; }
+  a { color: #22d3ee; text-decoration: none; transition: color .2s; }
+  #scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #22d3ee, #3b82f6); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; pointer-events: none; }
   a:hover { color: #67e8f9; }
   ::selection { background: rgba(34,211,238,0.3); }
   @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
@@ -34,7 +35,7 @@
   .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #f3f6fb; letter-spacing: -0.01em; }
   .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5f6b7d; letter-spacing: 0.04em; }
   nav { display: flex; gap: 32px; align-items: center; }
-  nav a.nav-link { cursor: pointer; font-size: 14px; font-weight: 600; color: #8b95a7; padding-bottom: 5px; border-bottom: 2px solid transparent; }
+  nav a.nav-link { cursor: pointer; font-size: 14px; font-weight: 600; color: #8b95a7; padding-bottom: 5px; border-bottom: 2px solid transparent; transition: color .2s, border-bottom-color .2s; }
   nav a.nav-link.active { color: #f3f6fb; border-bottom-color: #22d3ee; }
   .btn-cta { cursor: pointer; color: #06080d !important; background: #22d3ee; padding: 10px 20px; border-radius: 9px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 22px rgba(34,211,238,0.28); }
 
@@ -130,6 +131,16 @@
   /* ===== Pricing ===== */
   .tier { background: linear-gradient(180deg, #0e131d 0%, #0b0f17 100%); border: 1px solid #1a2230; border-radius: 18px; padding: 34px 30px; display: flex; flex-direction: column; position: relative; }
   .tier.featured { background: linear-gradient(180deg, #0f2530 0%, #0b1420 100%); border-color: #22d3ee; }
+  /* border beam: JS adds .beam and spins --beam; without JS the static cyan border stays */
+  .tier.featured.beam { border-color: #164e5c; }
+  .tier.featured.beam::before {
+    content: ''; position: absolute; inset: -1.5px; border-radius: 19px; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--beam, 0deg), rgba(34,211,238,0.4) 0deg 220deg, #22d3ee 300deg, #eafcff 345deg, #22d3ee 355deg, rgba(34,211,238,0.4) 360deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
   .tier .badge { position: absolute; top: 20px; right: 24px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #06080d; background: #22d3ee; padding: 4px 10px; border-radius: 999px; }
   .tier .name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #f3f6fb; margin-bottom: 8px; }
   .tier .tagline { font-size: 14px; color: #8b95a7; margin: 0 0 22px; line-height: 1.5; min-height: 42px; }
@@ -155,7 +166,17 @@
   .field { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #9aa5b6; }
   .field input, .field textarea { background: #070a10; border: 1px solid #24303f; border-radius: 9px; padding: 12px 14px; color: #f3f6fb; font-family: inherit; font-size: 15px; }
   .field textarea { resize: vertical; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: #22d3ee; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,0.12); }
+  .field input, .field textarea { transition: border-color .2s, box-shadow .2s; }
+  .field input.invalid, .field textarea.invalid { border-color: #f87171; }
+  .field-err { display: none; font-size: 12.5px; font-weight: 500; color: #f87171; }
+  .field-err.show { display: block; }
+  .form-note { font-size: 12.5px; color: #5f6b7d; margin: 12px 0 0; text-align: center; }
+  .next-steps { display: flex; flex-direction: column; gap: 14px; font-size: 14.5px; color: #cdd6e3; }
+  .next-steps div { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; }
+  .next-steps span { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #22d3ee; color: #22d3ee; font-family: 'JetBrains Mono', monospace; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .trust-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+  .trust-chips span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #8b95a7; border: 1px solid #24303f; background: rgba(34,211,238,0.04); padding: 6px 12px; border-radius: 999px; }
   .btn-submit { width: 100%; background: #22d3ee; color: #06080d; border: none; border-radius: 10px; padding: 15px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(34,211,238,0.3); }
   .form-status { margin: 14px 0 0; font-size: 14.5px; color: #34d399; display: none; }
   .form-status.show { display: block; }
@@ -450,19 +471,29 @@
           <div><div class="info-label">Business hours</div><div class="info-val">Mon–Fri: 9:00 AM – 6:00 PM<br>Sat: 10:00 AM – 4:00 PM<br>Sun: Closed</div></div>
           <div><div class="info-label">Support</div><div style="color:#22d3ee;">Available 24/7 for emergencies</div></div>
         </div>
+        <h3 style="margin-top:34px;">What happens next</h3>
+        <div class="next-steps">
+          <div><span>1</span> We reply within one business day.</div>
+          <div><span>2</span> A short scoping call with our team — no obligation.</div>
+          <div><span>3</span> You receive a clear proposal and pilot plan.</div>
+        </div>
+        <div class="trust-chips">
+          <span>SOC 2 aligned</span><span>ISO 27001</span><span>NDA on request</span><span>Reply &lt; 1 business day</span>
+        </div>
       </div>
       <form class="panel" id="contact-form" novalidate>
         <h3>Send us a message</h3>
         <div class="form-row">
-          <label class="field">Full name *<input type="text" name="name" required placeholder="Jane Doe"></label>
-          <label class="field">Email *<input type="email" name="email" required placeholder="jane@company.com"></label>
+          <label class="field">Full name *<input type="text" name="name" required placeholder="Jane Doe"><span class="field-err"></span></label>
+          <label class="field">Email *<input type="email" name="email" required placeholder="jane@company.com"><span class="field-err"></span></label>
         </div>
         <div class="form-row">
           <label class="field">Company<input type="text" name="company" placeholder="Acme Inc."></label>
           <label class="field">Phone<input type="tel" name="phone" placeholder="+971 50 000 0000"></label>
         </div>
-        <label class="field" style="margin-bottom:18px;">What do you want to build? *<textarea name="message" required rows="4" placeholder="Tell us about the application or system you need…"></textarea></label>
+        <label class="field" style="margin-bottom:18px;">What do you want to build? *<textarea name="message" required rows="4" placeholder="Tell us about the application or system you need…"></textarea><span class="field-err"></span></label>
         <button type="submit" class="btn-submit">Send message</button>
+        <p class="form-note">Your details are used only to reply to you — never shared, never spammed.</p>
         <p class="form-status" id="form-status" role="status">✓ Thanks — our team will be in touch shortly.</p>
       </form>
     </div>
@@ -497,6 +528,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
+<script src="assets/framer-motion-dom.js"></script>
 <script>
 (function () {
   'use strict';
@@ -528,9 +560,34 @@
 
   /* ===== Contact form — posts to the mail service, which emails us and the visitor ===== */
   var form = document.getElementById('contact-form');
+  var ERR_MSG = {
+    name: 'Please enter your name.',
+    email: 'Please enter a valid email address.',
+    message: 'Tell us a little about what you want to build.'
+  };
+  function validateField(input) {
+    var ok = input.checkValidity();
+    var err = input.closest('.field').querySelector('.field-err');
+    input.classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', String(!ok));
+    if (err) { err.textContent = ok ? '' : ERR_MSG[input.name]; err.classList.toggle('show', !ok); }
+    return ok;
+  }
+  form.querySelectorAll('[required]').forEach(function (i) {
+    i.addEventListener('blur', function () { validateField(i); });
+    i.addEventListener('input', function () { if (i.classList.contains('invalid')) validateField(i); });
+  });
+  function popStatus(status) {
+    if (window.Motion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      window.Motion.animate(status, { opacity: [0, 1], y: [6, 0] }, { duration: 0.3 });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var firstInvalid = null;
+    form.querySelectorAll('[required]').forEach(function (i) {
+      if (!validateField(i) && !firstInvalid) firstInvalid = i;
+    });
+    if (firstInvalid) { firstInvalid.focus(); return; }
     var btn = form.querySelector('button[type="submit"]');
     var status = document.getElementById('form-status');
     btn.disabled = true; btn.textContent = 'Sending…';
@@ -546,9 +603,11 @@
       form.reset();
       status.textContent = '✓ Thanks — your request was sent. A confirmation email is on its way to you.';
       status.className = 'form-status show';
+      popStatus(status);
     }).catch(function () {
       status.textContent = '✗ Could not send right now — please email ' + 'info@hofbegroups.com' + ' directly.';
       status.className = 'form-status show error';
+      popStatus(status);
     }).finally(function () {
       btn.disabled = false; btn.textContent = 'Send message';
     });
@@ -806,6 +865,117 @@
       });
     });
   }
+
+  /* ===== Framer Motion — scroll fades, staggered reveals, hover ===== */
+  (function () {
+    var M = window.Motion;
+    if (!M || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var EASE = [0.22, 1, 0.36, 1];
+
+    // ponytail: .tilt owns its transform via CSS vars — inline translateY from
+    // Motion would kill the 3D tilt, so tilt cards fade opacity-only
+    function hide(el) {
+      el.style.opacity = '0';
+      if (!el.classList.contains('tilt')) el.style.transform = 'translateY(28px)';
+    }
+    function show(el, delay) {
+      var to = el.classList.contains('tilt') ? { opacity: 1 } : { opacity: 1, y: [28, 0] };
+      M.animate(el, to, { duration: 0.7, delay: delay || 0, ease: EASE });
+    }
+
+    // staggered reveals: children animate in sequence when the group scrolls into view
+    document.querySelectorAll('.hero-copy, .grid3, .steps, .trust-names, .footer-cols').forEach(function (group) {
+      var kids = Array.prototype.slice.call(group.children);
+      kids.forEach(hide);
+      M.inView(group, function () {
+        kids.forEach(function (k, i) { show(k, i * 0.09); });
+      }, { amount: 0.15 });
+    });
+
+    // scroll-triggered fades: standalone blocks
+    document.querySelectorAll('.section-head, .page-head, .showcase, .cta-band, .layers-box, .panel, .pricing-note, .footer-brand').forEach(function (el) {
+      hide(el);
+      M.inView(el, function () { show(el); }, { amount: 0.2 });
+    });
+
+    // smooth hover transitions on interactive elements
+    M.hover('.btn-primary, .btn-ghost, .btn-cta, .tier-cta, .btn-submit, .cta-band a', function (el) {
+      M.animate(el, { scale: 1.05 }, { duration: 0.18, ease: 'easeOut' });
+      return function () { M.animate(el, { scale: 1 }, { duration: 0.22, ease: 'easeOut' }); };
+    });
+
+    // press feedback: quick dip, spring back to hover scale if still hovered
+    M.press('.btn-primary, .btn-ghost, .btn-cta, .tier-cta, .btn-submit, .cta-band a', function (el) {
+      M.animate(el, { scale: 0.96 }, { duration: 0.1 });
+      return function () {
+        M.animate(el, { scale: el.matches(':hover') ? 1.05 : 1 }, { duration: 0.2, ease: 'easeOut' });
+      };
+    });
+
+    // scroll progress bar
+    var bar = document.createElement('div');
+    bar.id = 'scroll-progress';
+    document.body.appendChild(bar);
+    M.scroll(function (p) { bar.style.transform = 'scaleX(' + p + ')'; });
+
+    // subtle hero parallax: copy drifts down and fades as the hero scrolls out
+    var hero = document.querySelector('.hero');
+    var heroInner = document.querySelector('.hero-inner');
+    M.scroll(function (p) {
+      heroInner.style.transform = 'translateY(' + (p * 90).toFixed(1) + 'px)';
+      heroInner.style.opacity = String(1 - p * 0.6);
+    }, { target: hero, offset: ['start start', 'end start'] });
+
+    // hero stats count up from zero when revealed
+    M.inView('.hero-stats', function () {
+      document.querySelectorAll('.hero-stats .num').forEach(function (el) {
+        var m = el.textContent.match(/^(\d+\.?\d*)(.*)$/);
+        if (!m) return;
+        var dec = (m[1].split('.')[1] || '').length;
+        M.animate(0, parseFloat(m[1]), {
+          duration: 1.4, ease: 'easeOut',
+          onUpdate: function (v) { el.textContent = v.toFixed(dec) + m[2]; }
+        });
+      });
+    });
+
+    // terminal replays like a live pipeline run
+    var termLines = document.querySelectorAll('.terminal > div:not(.term-dots)');
+    termLines.forEach(function (l) { l.style.opacity = '0'; });
+    M.inView('.terminal', function () {
+      termLines.forEach(function (l, i) {
+        M.animate(l, { opacity: 1 }, { duration: 0.25, delay: 0.4 + i * 0.45 });
+      });
+    }, { amount: 0.4 });
+
+    // featured pricing tier: a light beam orbits the border
+    document.querySelectorAll('.tier.featured').forEach(function (card) {
+      card.classList.add('beam');
+      M.animate(0, 360, {
+        duration: 4, ease: 'linear', repeat: Infinity,
+        onUpdate: function (v) { card.style.setProperty('--beam', v.toFixed(1) + 'deg'); }
+      });
+    });
+
+    // magnetic primary CTAs (pointer devices only)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.btn-primary, .btn-cta, .cta-band a').forEach(function (btn) {
+        var rect = null; // captured on enter — live rect moves with the transform and would feed back
+        btn.addEventListener('pointerenter', function () { rect = btn.getBoundingClientRect(); });
+        btn.addEventListener('pointermove', function (e) {
+          if (!rect) return;
+          M.animate(btn, {
+            x: (e.clientX - rect.left - rect.width / 2) * 0.22,
+            y: (e.clientY - rect.top - rect.height / 2) * 0.35
+          }, { duration: 0.25, ease: 'easeOut' });
+        });
+        btn.addEventListener('pointerleave', function () {
+          rect = null;
+          M.animate(btn, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 20 });
+        });
+      });
+    }
+  })();
 
   window.addEventListener('hashchange', route);
   route();
